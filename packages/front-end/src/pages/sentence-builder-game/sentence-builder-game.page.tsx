@@ -1,21 +1,19 @@
 /**
  * Sentence Builder Game
  *
+ * Author: Liam Jay
+ *
  * The player is shown a basic sentence in English and taps shuffled Mi'kmaq
  * word tiles (from the other games) to build it in the right order.
  * Tapping a tile plays its audio when a clip exists.
- *
- * Sentences are limited to the vocabulary learned up to the selected month.
  */
 
-import {BackgroundImage, Button, Group, Paper, Progress, Select, Stack, Text, Title} from '@mantine/core'
+import {BackgroundImage, Button, Group, Paper, Progress, Stack, Text, Title} from '@mantine/core'
 import {useMemo, useState} from 'react'
 
 import MatchingGameBackground from '@/assets/images/items/MatchingGameBackground.jpeg'
 import {ScoreBeads} from '@/pages/matching-game/ScoreBeads'
-import congratulatory from '@/assets/audio/matching-game-audio/congratulatory.mp3'
-import tryAgain from '@/assets/audio/matching-game-audio/tryagain.mp3'
-import {audioFor, LEVELS, SENTENCES, type Level, type Word} from './sentence-data'
+import {audioFor, SENTENCES, type Word} from './sentence-data'
 
 type Tile = Word & {key: number}
 
@@ -38,14 +36,12 @@ const shuffleTiles = (tiles: Tile[]) => {
 
 const play = (src: string) => void new Audio(src).play().catch(() => {})
 
-const sentencesFor = (level: Level) =>
-  shuffle(SENTENCES.filter(s => LEVELS.indexOf(s.month) <= LEVELS.indexOf(level)))
+const newOrder = () => shuffle(SENTENCES)
 
-const tileStyle = {height: 'auto', minHeight: 56, padding: '10px 22px', fontSize: '1.25rem', whiteSpace: 'normal'} as const
+const tileStyle = {height: 'auto', minHeight: 44, padding: '6px 18px', fontSize: '1.1rem', whiteSpace: 'normal'} as const
 
 export function SentenceBuilderGame() {
-  const [level, setLevel] = useState<Level>('March')
-  const [order, setOrder] = useState(() => sentencesFor('March'))
+  const [order, setOrder] = useState(newOrder)
   const [hints, setHints] = useState(0)
   const [round, setRound] = useState(0)
   const [built, setBuilt] = useState<Tile[]>([])
@@ -62,7 +58,6 @@ export function SentenceBuilderGame() {
   const check = () => {
     const correct = built.every((t, i) => t.mikmaq === sentence.tiles[i].mikmaq)
     setResult(correct ? 'correct' : 'wrong')
-    play(correct ? congratulatory : tryAgain)
     if (correct) setScore(score + 1)
   }
 
@@ -100,9 +95,8 @@ export function SentenceBuilderGame() {
     reset()
   }
 
-  const start = (newLevel: Level) => {
-    setLevel(newLevel)
-    setOrder(sentencesFor(newLevel))
+  const start = () => {
+    setOrder(newOrder())
     setRound(0)
     setScore(0)
     setHints(0)
@@ -121,31 +115,17 @@ export function SentenceBuilderGame() {
         w={{base: '100%', md: 1000}}
         maw="100%"
         mah="100%"
-        p={{base: 'md', md: 'xl'}}
+        p={{base: 'sm', md: 'lg'}}
         radius="xl"
         shadow="xl"
         style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', overflowY: 'auto'}}
       >
-        <Stack gap="lg" align="center">
-          <Stack gap="xs" w="100%" align="center">
-            <Title order={1} ta="center">
-              Sentence Builder
-            </Title>
-            <Text ta="center" c="dimmed" fs="italic">
-              {finished ? 'All done!' : 'Build this sentence in Mi\'kmaq'}
-            </Text>
-            <Select
-              aria-label="Vocabulary up to month"
-              w={220}
-              allowDeselect={false}
-              data={LEVELS.map(m => ({value: m, label: `Words up to ${m}`}))}
-              value={level}
-              onChange={v => v && start(v as Level)}
-            />
+        <Stack gap="sm" align="center">
+          <Title order={2}>Sentence Builder</Title>
+          <Group w="100%" gap="sm" wrap="nowrap">
             <Progress
-              w="100%"
-              maw={400}
-              size="md"
+              flex={1}
+              size="sm"
               radius="xl"
               color="bead.6"
               value={(Math.min(round, order.length) / order.length) * 100}
@@ -154,7 +134,7 @@ export function SentenceBuilderGame() {
             <Text size="sm" c="dimmed">
               {Math.min(round + 1, order.length)} / {order.length}
             </Text>
-          </Stack>
+          </Group>
 
           {finished ? (
             <Stack align="center" gap="md" py="md" data-cy="sentence-finished">
@@ -162,24 +142,27 @@ export function SentenceBuilderGame() {
                 You built {score} of {order.length} sentences!
               </Title>
               <ScoreBeads score={score} />
-              <Button size="lg" onClick={() => start(level)}>
+              <Button size="lg" onClick={start}>
                 Play again
               </Button>
             </Stack>
           ) : (
             <>
-              {score > 0 && <ScoreBeads score={score} />}
-
-              <Title order={2} ta="center" data-cy="sentence-prompt">
-                {sentence.english}
-              </Title>
+              <Stack gap={0} align="center">
+                <Text size="sm" c="dimmed">
+                  Build this sentence in Mi'kmaq:
+                </Text>
+                <Title order={3} ta="center" data-cy="sentence-prompt">
+                  {sentence.english}
+                </Title>
+              </Stack>
 
               {/* Answer area */}
               <Paper
                 withBorder
                 w="100%"
-                mih={110}
-                p="md"
+                mih={80}
+                p="sm"
                 radius="lg"
                 bg="white"
                 style={{
@@ -193,7 +176,7 @@ export function SentenceBuilderGame() {
                         : undefined
                 }}
               >
-                <Group mih={76} gap="sm" justify="center" data-cy="sentence-answer">
+                <Group mih={56} gap="xs" justify="center" data-cy="sentence-answer">
                   {built.length === 0 && (
                     <Text c="dimmed" fs="italic">
                       Tap the words below
@@ -215,7 +198,7 @@ export function SentenceBuilderGame() {
               </Paper>
 
               {/* Word bank */}
-              <Group mih={76} gap="sm" justify="center" data-cy="sentence-bank">
+              <Group mih={56} gap="xs" justify="center" data-cy="sentence-bank">
                 {remaining.map(t => (
                   <Button key={t.key} radius="xl" variant="default" style={tileStyle} onClick={() => add(t)}>
                     {t.mikmaq}
@@ -223,28 +206,27 @@ export function SentenceBuilderGame() {
                 ))}
               </Group>
 
-              <Text c={result === 'correct' ? 'green.8' : 'red.7'} fw={700} size="xl" mih={32} aria-live="polite">
-                {result === 'correct' && 'Correct!'}
-                {result === 'wrong' && 'Not quite, try again'}
-              </Text>
-
-              <Group>
-                <Button size="lg" variant="light" disabled={result === 'correct'} onClick={hint}>
+              <Group justify="center" gap="sm">
+                <Button variant="light" disabled={result === 'correct'} onClick={hint}>
                   Hint
                 </Button>
-                <Button size="lg" variant="default" disabled={built.length === 0 || result === 'correct'} onClick={reset}>
+                <Button variant="default" disabled={built.length === 0 || result === 'correct'} onClick={reset}>
                   Reset
                 </Button>
                 {result === 'correct' ? (
-                  <Button size="lg" onClick={next}>
-                    {round + 1 >= order.length ? 'Finish' : 'Next'}
-                  </Button>
+                  <Button onClick={next}>{round + 1 >= order.length ? 'Finish' : 'Next'}</Button>
                 ) : (
-                  <Button size="lg" disabled={remaining.length > 0 || result === 'wrong'} onClick={check}>
+                  <Button disabled={remaining.length > 0 || result === 'wrong'} onClick={check}>
                     Check
                   </Button>
                 )}
+                <Text c={result === 'correct' ? 'green.8' : 'red.7'} fw={700} aria-live="polite">
+                  {result === 'correct' && 'Correct!'}
+                  {result === 'wrong' && 'Not quite, try again'}
+                </Text>
               </Group>
+
+              {score > 0 && <ScoreBeads score={score} />}
             </>
           )}
         </Stack>
