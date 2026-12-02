@@ -130,7 +130,7 @@ export function AdminPage() {
           />
           <div>
             <Button leftSection={<PlusIcon size={16} />} onClick={() => createModal.open()}>
-              Add word
+              Add words
             </Button>
           </div>
         </Group>

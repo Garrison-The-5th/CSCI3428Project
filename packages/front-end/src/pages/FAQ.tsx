@@ -24,11 +24,11 @@ export function FAQ() {
           credentials.
         </Text>
         <Text size="md" mb={6}>
-          <strong>2. Open the Add Word modal</strong>: On the admin page click the <em>Add word</em> button in the
-          top-right to open the word creation modal.
+          <strong>2. Open the Add Words popup</strong>: On the admin page click the <em>Add words</em> button in the
+          top-right. The popup first asks how many words you want to add.
         </Text>
         <Text size="md" mb={6}>
-          <strong>3. Complete the form</strong>: Fill in the fields:
+          <strong>3. Complete the table</strong>: Each row is one word. Fill in these fields for every row:
           <br />• <code>Mi'kmaq</code> — the word in Mi'kmaq
           <br />• <code>English</code> — the English translation
           <br />• <code>Starts in</code> — month that the word appears in game modes (select)
@@ -36,8 +36,9 @@ export function FAQ() {
           <br />• <code>Audio</code> — upload an audio file for the word (required to be MP3)
         </Text>
         <Text size="md" mb={6}>
-          <strong>4. Save the word</strong>: Click <em>Add word</em> in the modal. On success the modal will close, the
-          word list will refresh, and the new word will appear in the table.
+          <strong>4. Save the words</strong>: Click <em>Create words</em>. If any field is missing it is highlighted in red
+          and nothing is added until every row is complete. On success the popup will close, the word list will
+          refresh, and the new words will appear in the table.
         </Text>
         <Text size="md" mb={6}>
           <strong>5. Edit or delete</strong>: Use the action menu (three dots) on a row to edit or delete a word.
