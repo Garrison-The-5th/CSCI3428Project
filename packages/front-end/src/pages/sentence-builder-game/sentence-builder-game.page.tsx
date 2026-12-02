@@ -3,122 +3,126 @@
  *
  * Author: Liam Jay
  *
- * The player is shown a basic sentence in English and taps shuffled Mi'kmaq
- * word tiles (from the other games) to build it in the right order.
- * Tapping a tile plays its audio when a clip exists.
+ * The player sees a Mi'kmaq sentence with one word missing and picks the
+ * missing word from 3 choices (only one is correct). The English translation
+ * stays in the data as a reference but is never shown to the player.
+ * Tapping a choice plays its audio when a clip exists.
  */
 
-import {BackgroundImage, Button, Group, Paper, Progress, Stack, Text, Title} from '@mantine/core'
-import {useMemo, useState} from 'react'
+import {
+  BackgroundImage,
+  Button,
+  Group,
+  Paper,
+  Progress,
+  Stack,
+  Text,
+  Title,
+} from "@mantine/core";
+import { useMemo, useState } from "react";
 
-import MatchingGameBackground from '@/assets/images/items/MatchingGameBackground.jpeg'
-import {ScoreBeads} from '@/pages/matching-game/ScoreBeads'
-import {audioFor, SENTENCES, type Word} from './sentence-data'
+import MatchingGameBackground from "@/assets/images/items/MatchingGameBackground.jpeg";
+import { ScoreBeads } from "@/pages/matching-game/ScoreBeads";
+import { audioFor, SENTENCES, WORDS, type Word } from "./sentence-data";
 
-type Tile = Word & {key: number}
+const CHOICES = 3;
 
 // Fisher-Yates; `sort(() => Math.random() - 0.5)` is biased
 const shuffle = <T,>(items: T[]) => {
-  const out = [...items]
+  const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[out[i], out[j]] = [out[j], out[i]]
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
   }
-  return out
-}
+  return out;
+};
 
-/** Shuffle until the bank is not already in the answer order */
-const shuffleTiles = (tiles: Tile[]) => {
-  let out = shuffle(tiles)
-  while (tiles.length > 1 && out.every((t, i) => t.key === i)) out = shuffle(tiles)
-  return out
-}
+const play = (src: string) => void new Audio(src).play().catch(() => {});
 
-const play = (src: string) => void new Audio(src).play().catch(() => {})
+const newOrder = () => shuffle(SENTENCES);
 
-const newOrder = () => shuffle(SENTENCES)
+/** Hide one word of the sentence and build the shuffled choices (1 correct + distractors) */
+const makePuzzle = (tiles: Word[]) => {
+  const blank = Math.floor(Math.random() * tiles.length);
+  const answer = tiles[blank];
+  const distractors = shuffle(
+    WORDS.filter((w) => w.mikmaq !== answer.mikmaq),
+  ).slice(0, CHOICES - 1);
+  return { blank, answer, choices: shuffle([answer, ...distractors]) };
+};
 
-const tileStyle = {height: 'auto', minHeight: 44, padding: '6px 18px', fontSize: '1.1rem', whiteSpace: 'normal'} as const
+const slotStyle = {
+  height: "auto",
+  minHeight: 44,
+  padding: "6px 18px",
+  fontSize: "1.1rem",
+  whiteSpace: "normal",
+} as const;
 
 export function SentenceBuilderGame() {
-  const [order, setOrder] = useState(newOrder)
-  const [hints, setHints] = useState(0)
-  const [round, setRound] = useState(0)
-  const [built, setBuilt] = useState<Tile[]>([])
-  const [result, setResult] = useState<'correct' | 'wrong' | null>(null)
-  const [score, setScore] = useState(0)
+  const [order, setOrder] = useState(newOrder);
+  const [round, setRound] = useState(0);
+  const [picked, setPicked] = useState<string[]>([]); // wrong choices already tried this round
+  const [result, setResult] = useState<"correct" | "wrong" | null>(null);
+  const [score, setScore] = useState(0);
 
-  const finished = round >= order.length
-  const sentence = order[Math.min(round, order.length - 1)]
+  const finished = round >= order.length;
+  const sentence = order[Math.min(round, order.length - 1)];
 
-  // Shuffled bank for the current round; `key` keeps duplicate words distinct
-  const bank = useMemo(() => shuffleTiles(sentence.tiles.map((word, key) => ({...word, key}))), [sentence])
-  const remaining = bank.filter(t => !built.some(b => b.key === t.key))
+  const puzzle = useMemo(() => makePuzzle(sentence.tiles), [sentence]);
 
-  const check = () => {
-    const correct = built.every((t, i) => t.mikmaq === sentence.tiles[i].mikmaq)
-    setResult(correct ? 'correct' : 'wrong')
-    if (correct) setScore(score + 1)
-  }
-
-  // Place the next correct tile, first returning any wrongly placed tiles
-  const hint = () => {
-    const correctPrefix = built.findIndex((t, i) => t.mikmaq !== sentence.tiles[i].mikmaq)
-    const kept = correctPrefix === -1 ? built : built.slice(0, correctPrefix)
-    const pool = bank.filter(t => !kept.some(k => k.key === t.key))
-    const nextTile = pool.find(t => t.mikmaq === sentence.tiles[kept.length].mikmaq)
-    if (!nextTile) return
-    setBuilt([...kept, nextTile])
-    setResult(null)
-    setHints(hints + 1)
-  }
-
-  const reset = () => {
-    setBuilt([])
-    setResult(null)
-  }
-
-  const add = (tile: Tile) => {
-    const audio = audioFor(tile)
-    if (audio) play(audio)
-    setBuilt([...built, tile])
-    setResult(null)
-  }
-
-  const remove = (tile: Tile) => {
-    setBuilt(built.filter(b => b.key !== tile.key))
-    setResult(null)
-  }
+  const choose = (word: Word) => {
+    const audio = audioFor(word);
+    if (audio) play(audio);
+    if (word.mikmaq === puzzle.answer.mikmaq) {
+      setResult("correct");
+      if (picked.length === 0) setScore(score + 1);
+    } else {
+      setPicked([...picked, word.mikmaq]);
+      setResult("wrong");
+    }
+  };
 
   const next = () => {
-    setRound(round + 1)
-    reset()
-  }
+    setRound(round + 1);
+    setPicked([]);
+    setResult(null);
+  };
 
   const start = () => {
-    setOrder(newOrder())
-    setRound(0)
-    setScore(0)
-    setHints(0)
-    reset()
-  }
+    setOrder(newOrder());
+    setRound(0);
+    setScore(0);
+    setPicked([]);
+    setResult(null);
+  };
 
   return (
     <BackgroundImage
       h="var(--app-height)"
       src={MatchingGameBackground}
-      p={{base: 'xs', sm: 'md', md: 'xl'}}
-      style={{display: 'flex', alignItems: 'center', justifyContent: 'center', overflowY: 'auto'}}
+      p={{ base: "xs", sm: "md", md: "xl" }}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        overflowY: "auto",
+      }}
     >
       <Paper
         bg="rgba(255, 255, 255, 0.9)"
-        w={{base: '100%', md: 1000}}
+        w={{ base: "100%", md: 1000 }}
         maw="100%"
         mah="100%"
-        p={{base: 'sm', md: 'lg'}}
+        p={{ base: "sm", md: "lg" }}
         radius="xl"
         shadow="xl"
-        style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', overflowY: 'auto'}}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          overflowY: "auto",
+        }}
       >
         <Stack gap="sm" align="center">
           <Title order={2}>Sentence Builder</Title>
@@ -148,81 +152,77 @@ export function SentenceBuilderGame() {
             </Stack>
           ) : (
             <>
-              <Stack gap={0} align="center">
-                <Text size="sm" c="dimmed">
-                  Build this sentence in Mi'kmaq:
-                </Text>
-                <Title order={3} ta="center" data-cy="sentence-prompt">
-                  {sentence.english}
-                </Title>
-              </Stack>
+              <Text size="sm" c="dimmed">
+                Pick the missing word:
+              </Text>
 
-              {/* Answer area */}
-              <Paper
-                withBorder
-                w="100%"
-                mih={80}
-                p="sm"
-                radius="lg"
-                bg="white"
-                style={{
-                  borderStyle: 'dashed',
-                  borderWidth: 2,
-                  borderColor:
-                    result === 'correct'
-                      ? 'var(--mantine-color-green-6)'
-                      : result === 'wrong'
-                        ? 'var(--mantine-color-red-6)'
-                        : undefined
-                }}
-              >
-                <Group mih={56} gap="xs" justify="center" data-cy="sentence-answer">
-                  {built.length === 0 && (
-                    <Text c="dimmed" fs="italic">
-                      Tap the words below
-                    </Text>
+              {/* Sentence with one word missing */}
+              <Paper withBorder w="100%" mih={80} p="sm" radius="lg" bg="white">
+                <Group
+                  mih={56}
+                  gap="xs"
+                  justify="center"
+                  data-cy="sentence-answer"
+                >
+                  {sentence.tiles.map((t, i) =>
+                    i === puzzle.blank ? (
+                      <Button
+                        key={i}
+                        radius="xl"
+                        variant={result === "correct" ? "filled" : "outline"}
+                        color={result === "correct" ? "green" : undefined}
+                        style={{
+                          ...slotStyle,
+                          minWidth: 90,
+                          borderStyle: "dashed",
+                        }}
+                        data-cy="sentence-blank"
+                      >
+                        {result === "correct" ? t.mikmaq : "?"}
+                      </Button>
+                    ) : (
+                      <Button
+                        key={i}
+                        radius="xl"
+                        variant="filled"
+                        style={slotStyle}
+                      >
+                        {t.mikmaq}
+                      </Button>
+                    ),
                   )}
-                  {built.map(t => (
-                    <Button
-                      key={t.key}
-                      radius="xl"
-                      variant="filled"
-                      style={tileStyle}
-                      disabled={result === 'correct'}
-                      onClick={() => remove(t)}
-                    >
-                      {t.mikmaq}
-                    </Button>
-                  ))}
                 </Group>
               </Paper>
 
-              {/* Word bank */}
+              {/* The 3 choices, only one correct */}
               <Group mih={56} gap="xs" justify="center" data-cy="sentence-bank">
-                {remaining.map(t => (
-                  <Button key={t.key} radius="xl" variant="default" style={tileStyle} onClick={() => add(t)}>
-                    {t.mikmaq}
+                {puzzle.choices.map((w) => (
+                  <Button
+                    key={w.mikmaq}
+                    radius="xl"
+                    variant="default"
+                    style={slotStyle}
+                    disabled={result === "correct" || picked.includes(w.mikmaq)}
+                    onClick={() => choose(w)}
+                  >
+                    {w.mikmaq}
                   </Button>
                 ))}
               </Group>
 
-              <Group justify="center" gap="sm">
-                <Button variant="light" disabled={result === 'correct'} onClick={hint}>
-                  Hint
-                </Button>
-                <Button variant="default" disabled={built.length === 0 || result === 'correct'} onClick={reset}>
-                  Reset
-                </Button>
-                {result === 'correct' ? (
-                  <Button onClick={next}>{round + 1 >= order.length ? 'Finish' : 'Next'}</Button>
-                ) : (
-                  <Button disabled={remaining.length > 0 || result === 'wrong'} onClick={check}>
-                    Check
+              <Group justify="center" gap="sm" mih={36}>
+                {result === "correct" && (
+                  <Button onClick={next}>
+                    {round + 1 >= order.length ? "Finish" : "Next"}
                   </Button>
                 )}
-                <Text c={result === 'correct' ? 'green.8' : 'red.7'} fw={700} aria-live="polite">
-                  {result === 'correct' && 'Correct!'}
-                  {result === 'wrong' && 'Not quite, try again'}
+                <Text
+                  c={result === "correct" ? "green.8" : "red.7"}
+                  fw={700}
+                  aria-live="polite"
+                >
+                  {result === "correct" && "Kelu'k tela'tekn!"}
+                  {result === "wrong" && "Ktnu'kwalsi ap!"}
                 </Text>
               </Group>
 
@@ -232,5 +232,5 @@ export function SentenceBuilderGame() {
         </Stack>
       </Paper>
     </BackgroundImage>
-  )
+  );
 }

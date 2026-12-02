@@ -5,7 +5,7 @@
  *
  * Only the sentences in the approved list below are allowed. Each sentence is
  * written as space separated Mi'kmaq words (one tile per word) with its English
- * translation. Words that exist in the Word Match game
+ * translation (reference only, not shown in the game). Words that exist in the Word Match game
  * (packages/api/prisma/words/import-words.ts) play their audio when tapped.
  */
 
@@ -36,7 +36,7 @@ export interface Sentence {
   id: number;
   /** Tiles in the correct order */
   tiles: Word[];
-  /** The sentence in English, shown as the prompt */
+  /** English reference translation; kept for reference only, never shown to the player */
   english: string;
 }
 
@@ -73,3 +73,8 @@ export const SENTENCES: Sentence[] = RAW_SENTENCES.map(([mikmaq, english], id) =
   tiles: mikmaq.split(" ").map((w) => ({ mikmaq: tileText(w), english: w })),
   english,
 }));
+
+/** Every distinct word, used as distractors for the multiple choice */
+export const WORDS: Word[] = [
+  ...new Map(SENTENCES.flatMap((s) => s.tiles).map((w) => [w.mikmaq, w])).values(),
+];
