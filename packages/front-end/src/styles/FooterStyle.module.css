@@ -1,33 +1,25 @@
+/**
+ * Purpose: Brown footer bar. It sits inside Mantine's fixed AppShell.Footer,
+ * so it stays visible on every page, including while a game is played.
+ */
+
 .footer {
-  border-top: 2px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+  height: 100%;
+  background-color: var(--bar-brown);
+  border-top: 3px solid var(--bar-brown-dark);
 }
 
-.inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: var(--mantine-spacing-xl);
-  padding-bottom: var(--mantine-spacing-xl);
-
-  @media (max-width: $mantine-breakpoint-xs) {
-    flex-direction: column;
-  }
-}
-
+/* Buttons spread evenly across the bar; on narrow screens they scroll sideways */
 .links {
-  @media (max-width: $mantine-breakpoint-xs) {
-    margin-top: var(--mantine-spacing-md);
-  }
-}
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: var(--mantine-spacing-sm);
+  padding: 0 var(--mantine-spacing-md);
+  overflow-x: auto;
 
-.angie {
-  color: light-dark(var(--mantine-color-pink-6), var(--mantine-color-pink-4));
-  font-family: Outfit, var(--mantine-font-family);
-  font-size: 44px;
-  line-height: 1.2;
-  font-weight: 500;
-
-  @media (max-width: $mantine-breakpoint-xs) {
-    font-size: 28px;
+  @media (max-width: 1180px) {
+    justify-content: flex-start;
   }
 }

@@ -1,32 +1,60 @@
-import {Anchor, Container, Group, Text} from '@mantine/core'
-import {FeatherIcon} from '@phosphor-icons/react'
+/**
+ * Purpose: Brown bottom bar shown on every page. Holds every page that isn't a
+ * game (games are the circle buttons on the home page), evenly spaced.
+ *
+ * Author: Jack Greenlaw
+ * Edits: Jacob Matthews (home page redesign)
+ */
+import {Link, useLocation} from 'react-router'
 
+import buttons from '@/styles/BarButton.module.css'
 import classes from '@/styles/FooterStyle.module.css'
 
-const links = [
-  {link: '/faq', label: 'Frequently Asked Questions'},
+type FooterLink = {
+  link: string
+  label: string
+  mikmaq?: string
+}
+
+const footerLinks: FooterLink[] = [
+  {link: '/dictionary', label: 'Dictionary', mikmaq: 'Kllusuwaqnn Kwilmumkl'},
+  {link: '/faq', label: 'FAQ'},
   {link: '/privacypolicy', label: 'Privacy Policy'},
-  {link: '/admin', label: "Nikana'tu'tite'wk"}
+  {link: '/nikanatutitewk', label: "Nikana'tu'tite'wk"},
+  {link: '/admin/signin', label: 'Admin Login'},
+  {link: '/admin', label: 'Edit Dictionary'},
+  {link: '/admin/game-settings', label: 'Game Settings'}
 ]
 
+/**
+ * Purpose: Renders the fixed footer bar of navigation buttons.
+ *
+ * Parameters: None
+ */
 export function Footer() {
-  const items = links.map(link => (
-    <Anchor<'a'> c="dimmed" key={link.label} href={link.link} size="sm">
-      {link.label}
-    </Anchor>
-  ))
+  const {pathname} = useLocation()
 
   return (
-    <div className={classes.footer}>
-      <Container className={classes.inner}>
-        <Group gap="sm">
-          <FeatherIcon size="32" weight="duotone" color="var(--mantine-color-yellow-6)" />
-          <Text fw="bold" size="lg" fs="italic">
-            Mikwite'tmk+t Angie
-          </Text>
-        </Group>
-        <Group className={classes.links}>{items}</Group>
-      </Container>
-    </div>
+    <footer className={classes.footer}>
+      <nav className={classes.links} aria-label="More pages">
+        {footerLinks.map(item => (
+          <Link
+            key={item.link}
+            to={item.link}
+            className={buttons.button}
+            data-active={pathname === item.link || undefined}
+          >
+            {item.mikmaq ? (
+              <>
+                <span className={buttons.primary}>{item.mikmaq}</span>
+                <span className={buttons.secondary}>{item.label}</span>
+              </>
+            ) : (
+              <span className={buttons.primary}>{item.label}</span>
+            )}
+          </Link>
+        ))}
+      </nav>
+    </footer>
   )
 }

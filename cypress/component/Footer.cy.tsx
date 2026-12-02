@@ -10,6 +10,7 @@
 import { Footer } from '@/components/Footer'
 import { MantineProvider } from '@mantine/core'
 import React from 'react'
+import { MemoryRouter } from 'react-router'
 
 // Ensure cy.mount typing is available in tests
 declare global {
@@ -21,24 +22,21 @@ declare global {
 }
 
 describe('<Footer />', () => {
-  it('renders the icon, title, and all links', () => {
+  it('renders every footer link as an evenly spaced button', () => {
     cy.mount(
       <MantineProvider>
-        <Footer />
+        <MemoryRouter>
+          <Footer />
+        </MemoryRouter>
       </MantineProvider>
     )
 
-    // Check the main text
-    cy.contains("Mikwite'tmk+t Angie").should('be.visible')
-
-    // Check the icon exists (svg)
-    cy.get('svg').should('exist')
-
-    // Check all links are rendered correctly
+    // Spot-check a few links and their destinations
     const links = [
-      { link: '/faq', label: 'Frequently Asked Questions' },
+      { link: '/dictionary', label: 'Dictionary' },
+      { link: '/faq', label: 'FAQ' },
       { link: '/privacypolicy', label: 'Privacy Policy' },
-      { link: '/admin', label: "Nikana'tu'tite'wk" },
+      { link: '/nikanatutitewk', label: "Nikana'tu'tite'wk" },
     ]
 
     links.forEach(({ link, label }) => {
@@ -46,5 +44,8 @@ describe('<Footer />', () => {
         .should('have.attr', 'href', link)
         .and('be.visible')
     })
+
+    // All seven non-game pages are in the footer
+    cy.get('footer a').should('have.length', 7)
   })
 })

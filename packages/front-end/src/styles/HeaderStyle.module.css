@@ -1,48 +1,76 @@
+/**
+ * Purpose: Brown header bar. It sits inside Mantine's fixed AppShell.Header,
+ * so it stays visible on every page, including while a game is played.
+ */
+
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background-color: light-dark(rgba(255, 255, 255, 0.85), rgba(26, 27, 30, 0.85));
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-md);
+  padding: 0 var(--mantine-spacing-xl);
+  background-color: var(--bar-brown);
+  border-bottom: 3px solid var(--bar-brown-dark);
+  color: #fff;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    padding: 0 var(--mantine-spacing-sm);
+  }
 }
 
-.inner {
-  height: 72px;
+.brand {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: var(--mantine-spacing-sm);
-}
-
-.menu {
-  border-top: 1px solid light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-}
-
-.link {
-  display: block;
-  line-height: 1;
-  padding: 10px 14px;
-  white-space: nowrap;
-  border-radius: var(--mantine-radius-xl);
+  min-width: 0;
+  color: #fff;
   text-decoration: none;
-  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
-  font-size: var(--mantine-font-size-sm);
-  font-weight: 500;
-  transition:
-    background-color 150ms ease,
-    transform 150ms ease,
-    box-shadow 150ms ease;
+}
 
-  @mixin hover {
-    background-color: light-dark(var(--mantine-color-blue-0), var(--mantine-color-dark-6));
-    transform: translateY(-1px);
-  }
+.icon {
+  flex-shrink: 0;
 
-  [data-mantine-color-scheme] &[data-active] {
-    background-color: var(--mantine-color-blue-filled);
-    color: var(--mantine-color-white);
-    box-shadow: 0 4px 10px rgba(34, 139, 230, 0.35);
+  @media (max-width: $mantine-breakpoint-xs) {
+    display: none;
   }
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  font-family: Outfit, var(--mantine-font-family);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: 18px;
+  }
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: 11px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm);
+  flex-shrink: 0;
 }
