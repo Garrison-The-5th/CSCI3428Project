@@ -18,11 +18,8 @@ describe('Homepage E2E', () => {
 
   it('plays the word match game and returns home', () => {
 
-    // Click the main play button
-    cy.contains("Almila'si").click()
-
-    // Wait for the game selection modal to appear
-    cy.contains('Choose a Game').should('be.visible')
+    // The games are the circle buttons under the "Almila'si" heading
+    cy.contains("Almila'si").should('be.visible')
 
     // Select word match
     cy.get('[data-cy="play-button-words"]').click()
@@ -36,22 +33,17 @@ describe('Homepage E2E', () => {
     // Return to the homepage
     cy.contains('Apaja\'si Nikantuk').closest('a').click({ force: true })
 
-    // Verify we're back by checking the Play button is visible again
+    // Verify we're back by checking the game buttons are visible again
     cy.contains("Almila'si").should('be.visible')
-
-    // Game selection modal is not still open
-    cy.contains('Choose a Game').should('not.exist')
+    cy.get('[data-cy="play-button-words"]').should('be.visible')
   })
 
   it('plays the Goat Island game and returns home', () => {
 
-    // Click the main play button
-    cy.contains("Almila'si").click()
+    // The games are the circle buttons under the "Almila'si" heading
+    cy.contains("Almila'si").should('be.visible')
 
-    // Wait for the game selection modal to appear
-    cy.contains('Choose a Game').should('be.visible')
-
-    // Select word match
+    // Select Goat Island
     cy.get('[data-cy="play-button-goat-island-animals"]').click()
 
     // Confirm on Goat Island game page
@@ -64,10 +56,8 @@ describe('Homepage E2E', () => {
     // Return to the homepage
     cy.contains('Apaja\'si Nikantuk').closest('a').click({ force: true })
 
-    // Verify we're back by checking the Play button is visible again
+    // Verify we're back by checking the game buttons are visible again
     cy.contains("Almila'si").should('be.visible')
-
-    // Game selection modal is not still open
-    cy.contains('Choose a Game').should('not.exist')
+    cy.get('[data-cy="play-button-words"]').should('be.visible')
   })
 });

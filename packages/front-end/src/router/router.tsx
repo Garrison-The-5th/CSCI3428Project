@@ -6,13 +6,11 @@
  * (Originally John's Code)
  */
 
-import {AppShell, Burger, Group, Text} from '@mantine/core'
-import {useDisclosure} from '@mantine/hooks'
-import {FeatherIcon} from '@phosphor-icons/react'
-import {createBrowserRouter, Outlet, RouterProvider} from 'react-router'
+import {AppShell} from '@mantine/core'
+import {createBrowserRouter, Outlet, RouterProvider, useLocation} from 'react-router'
 
-import {ColorSchemeToggle} from '@/components/ColorSchemeToggle'
-import {Sidebar} from '@/components/Sidebar'
+import {Footer} from '@/components/Footer'
+import {Header} from '@/components/Header'
 import {
   AdminGameSettingsPage,
   AdminPage,
@@ -98,33 +96,31 @@ export function Router() {
   return <RouterProvider router={router} />
 }
 
+/**
+ * Purpose: Page frame shared by every route. The brown header and footer are
+ * fixed, so they stay on screen while a game is being played and only the
+ * content between them scrolls.
+ */
 function Layout() {
-  const [opened, {toggle, close}] = useDisclosure(false)
+  const {pathname} = useLocation()
+  // The home page draws its own full-bleed forest background
+  const isHome = pathname === '/'
 
   return (
     <AppShell
-      header={{height: {base: 56, sm: 0}}}
-      navbar={{width: 280, breakpoint: 'sm', collapsed: {mobile: !opened}}}
-      padding="md"
+      header={{height: {base: 64, sm: 80}}}
+      footer={{height: {base: 72, sm: 80}}}
+      padding={isHome ? 0 : 'md'}
     >
-      <AppShell.Header hiddenFrom="sm">
-        <Group h="100%" px="md" gap="sm">
-          <Burger opened={opened} onClick={toggle} size="sm" aria-label="Toggle navigation" />
-          <FeatherIcon size={28} weight="duotone" color="var(--mantine-color-yellow-6)" />
-          <Text fw="bold" fs="italic">
-            Mikwite'tmk+t Angie
-          </Text>
-          <Group ml="auto">
-            <ColorSchemeToggle />
-          </Group>
-        </Group>
+      <AppShell.Header withBorder={false}>
+        <Header />
       </AppShell.Header>
-      <AppShell.Navbar>
-        <Sidebar onNavigate={close} />
-      </AppShell.Navbar>
       <AppShell.Main>
         <Outlet />
       </AppShell.Main>
+      <AppShell.Footer withBorder={false}>
+        <Footer />
+      </AppShell.Footer>
     </AppShell>
   )
 }

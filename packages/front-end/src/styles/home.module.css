@@ -1,68 +1,150 @@
 /**
- * Purpose: Styles for the home/landing page layout, responsive design, 
-           and visual hierarchy
- * 
+ * Purpose: Home page layout. The forest fills the space between the header
+ * and footer, the game circles sit in the middle in a zig-zag, and the
+ * character stands on the forest floor to the right.
+ *
  * Author: Alison Cook
- *
- * Made with Mantine's "Hero with bullets" from the "Hero headers" category
- *
- * Styling:
- * - .inner: Main container with flexbox layout, centers content vertically with gap spacing
- * - .content: Left column content area with max-width and responsive margins
- * - .title: Hero title with custom font (Outfit), responsive font sizes, and proper line height
- * - .control: Play button styling with responsive flex behavior on mobile
- * - .image: Character image (500x500px) that hides on medium screens and below
- * - .highlight: Highlight styling for text with blue background and border radius
+ * Edits: Jacob Matthews (home page redesign)
  */
 
-.inner {
-  display: flex;
+.page {
+  position: relative;
+  min-height: calc(
+    100dvh - var(--app-shell-header-height, 0px) - var(--app-shell-footer-height, 0px)
+  );
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 1rem;
-  padding-top: calc(var(--mantine-spacing-xl) * 3);
-  padding-bottom: calc(var(--mantine-spacing-xl) * 3);
-}
-
-.content {
-  max-width: 750px;
-  margin-right: calc(var(--mantine-spacing-xl) * 3);
+  padding: var(--mantine-spacing-xl) var(--mantine-spacing-md) 0;
+  background: #e9ece3 url('../assets/images/items/nova-scotia-forest.svg') center bottom / cover no-repeat;
+  overflow: hidden;
 
   @media (max-width: $mantine-breakpoint-md) {
-    max-width: 100%;
-    margin-right: 0;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding-bottom: var(--mantine-spacing-xl);
   }
 }
 
-.title {
-  color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+.games {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mantine-spacing-lg);
+  padding-bottom: var(--mantine-spacing-xl);
+
+  @media (max-width: $mantine-breakpoint-md) {
+    grid-column: 1;
+  }
+}
+
+.heading {
+  margin: 0;
+  padding: 6px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 999px;
+}
+
+.headingMikmaq {
   font-family: Outfit, var(--mantine-font-family);
-  font-size: 44px;
-  line-height: 1.2;
-  font-weight: 500;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.headingEnglish {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Oval game buttons, white with black outline; invert on hover */
+.circle {
+  width: 300px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 24px;
+  text-align: center;
+  text-decoration: none;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 50%;
+  box-shadow: 0 6px 0 #000;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease,
+    box-shadow 150ms ease;
+
+  /* Zig-zag like the mockup */
+  &:nth-of-type(odd) {
+    translate: -70px 0;
+  }
+
+  &:nth-of-type(even) {
+    translate: 70px 0;
+  }
+
+  &:hover {
+    color: #fff;
+    background: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 #000;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #000;
+  }
+
+  &:focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: 4px;
+  }
 
   @media (max-width: $mantine-breakpoint-xs) {
-    font-size: 28px;
+    width: 260px;
+    height: 130px;
+
+    &:nth-of-type(odd),
+    &:nth-of-type(even) {
+      translate: none;
+    }
   }
 }
 
-.control {
-  @media (max-width: $mantine-breakpoint-xs) {
-    flex: 1;
-  }
+.circleTitle {
+  font-family: Outfit, var(--mantine-font-family);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-.image {
-  width: 500px;
-  height: 500px;
+.circleSubtitle {
+  font-size: 13px;
+}
+
+/* Character standing on the forest floor */
+.person {
+  grid-column: 3;
+  align-self: end;
+  justify-self: center;
+  height: min(560px, 68dvh);
+  width: auto;
+  pointer-events: none;
+  user-select: none;
 
   @media (max-width: $mantine-breakpoint-md) {
     display: none;
   }
-}
-
-.highlight {
-  position: relative;
-  background-color: var(--mantine-color-blue-light);
-  border-radius: var(--mantine-radius-sm);
-  padding: 4px 12px;
 }

@@ -1,73 +1,86 @@
 /**
- * Purpose: Homepage component
- *
- * Made with Mantine's "Hero with bullets" from the "Hero headers" category
+ * Purpose: Homepage component. A Nova Scotia forest with the games as
+ * black-and-white circle buttons in the middle and a character on the right.
  *
  * Author: Alison Cook
+ * Edits: Jacob Matthews (redesign from the "Goat Island game home page" mockup)
  */
-import {Button, Container, Group, Image, List, Stack, Text, Title} from '@mantine/core'
-import {useMemo, useState} from 'react'
+import type {Icon} from '@phosphor-icons/react'
 
-import character1Dance from '@/assets/images/characters/character1-dance.png'
-import character2Dance from '@/assets/images/characters/character2-dance.png'
-import {GameSelectionModal} from '@/components/GameSelection'
+import {PawPrintIcon, PuzzlePieceIcon, TextAaIcon} from '@phosphor-icons/react'
+import {useMemo} from 'react'
+import {Link} from 'react-router'
+
+import character1 from '@/assets/images/characters/character1.png'
+import character2 from '@/assets/images/characters/character2.png'
 import classes from '@/styles/home.module.css'
 
+type Game = {
+  link: string
+  mikmaq: string
+  english: string
+  icon: Icon
+  // Kept from the old game selection modal so tests can find each game
+  cy: string
+}
+
+const games: Game[] = [
+  {
+    link: '/matching-game',
+    mikmaq: 'Klusuwaqnminal',
+    english: 'Word Match',
+    icon: PuzzlePieceIcon,
+    cy: 'play-button-words'
+  },
+  {
+    link: '/eskasoni-island-game',
+    mikmaq: "Te'puljwe'kati Waisisk",
+    english: 'Goat Island Animals',
+    icon: PawPrintIcon,
+    cy: 'play-button-goat-island-animals'
+  },
+  // No Mi'kmaq title yet for this game, so only the English name is shown
+  {
+    link: '/sentence-builder-game',
+    mikmaq: 'Sentence Builder',
+    english: 'Build Sentences',
+    icon: TextAaIcon,
+    cy: 'play-button-build-sentences'
+  }
+]
+
 /**
- * Purpose: Renders the home/landing page with title, description, feature list,
- * and play button
+ * Purpose: Renders the home/landing page.
  *
  * Parameters: None
  */
 export function HomePage() {
-  const [modalOpen, setModalOpen] = useState(false)
-
   /**
    * Purpose: Randomly selects character 1 or 2 to be shown on the landing page
    */
-  const randomCharacter = useMemo(() => {
-    return Math.random() > 0.5 ? character1Dance : character2Dance
-  }, [])
+  const character = useMemo(() => (Math.random() > 0.5 ? character1 : character2), [])
 
   return (
-    <Container size="xl">
-      <GameSelectionModal opened={modalOpen} onClose={() => setModalOpen(false)} />
-      <div className={classes.inner}>
-        <div className={classes.content}>
-          <Title className={classes.title}>
-            Ekina'masimk <span className={classes.highlight}>L'nui'simk</span>
-          </Title>
-          <Text c="dimmed" mt="md">
-            Learning the Mi'kmaw language
-          </Text>
+    <div className={classes.page}>
+      <section className={classes.games} aria-labelledby="play-heading">
+        <h1 id="play-heading" className={classes.heading}>
+          <span className={classes.headingMikmaq}>Almila'si</span>
+          <span className={classes.headingEnglish}>Play</span>
+        </h1>
 
-          <List mt={30} spacing="sm" size="sm">
-            <List.Item>
-              <b>Toqatu elatikl klusuaqn aqq napwi'kaqn</b> – match words to pictures
-            </List.Item>
-            <List.Item>
-              <b>Kina'masi teli aknutmamk aqq waisisk</b> – learn conversational words and animals
-            </List.Item>
-            <List.Item>
-              <b>Nuji-kina'muet kisi ankui-ika'tutaq klusuwaqnn</b> – teachers can add new words
-            </List.Item>
-          </List>
+        {games.map(game => {
+          const GameIcon = game.icon
+          return (
+            <Link key={game.link} to={game.link} className={classes.circle} data-cy={game.cy}>
+              <GameIcon size={30} weight="bold" aria-hidden="true" />
+              <span className={classes.circleTitle}>{game.mikmaq}</span>
+              <span className={classes.circleSubtitle}>{game.english}</span>
+            </Link>
+          )
+        })}
+      </section>
 
-          <Group mt={30}>
-            <Button onClick={() => setModalOpen(true)} radius="xl" size="md" className={classes.control}>
-              <Stack gap={0} align="center">
-                <Text span fw={700} lh={1.2}>
-                  Almila'si
-                </Text>
-                <Text span size="10px" fw={200} lh={1}>
-                  Play
-                </Text>
-              </Stack>
-            </Button>
-          </Group>
-        </div>
-        <Image src={randomCharacter} className={classes.image} />
-      </div>
-    </Container>
+      <img src={character} alt="" className={classes.person} />
+    </div>
   )
 }
