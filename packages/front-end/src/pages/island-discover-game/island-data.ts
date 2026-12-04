@@ -9,6 +9,7 @@
  *    Target animals are randomized per game in island-randomizer.ts.
  *
  * Author: Wenda Tan
+ * Author: Liam Jay
  */
 
 // Animal Sprites (Used for Quiz Options and Victory Reveals)
@@ -16,9 +17,20 @@ import amaljikwej from '@/assets/images/island_game/animals/amaljikwej.png'
 import aplikmuj from '@/assets/images/island_game/animals/aplikmuj.png'
 import kopit from '@/assets/images/island_game/animals/kopit.png'
 import lentuk from '@/assets/images/island_game/animals/lentuk.png'
+import matues from '@/assets/images/island_game/animals/matues-placeholder.svg'
 import muin from '@/assets/images/island_game/animals/muin.png'
 import tiam from '@/assets/images/island_game/animals/tiam.png'
 import wowkwis from '@/assets/images/island_game/animals/wowkwis.png'
+
+// Animal Name Pronunciations (Played when a quiz option is clicked)
+import amaljikwejAudio from '@/assets/audio/matching-game-audio/goatisland/raccoonmikmaw.mp3'
+import aplikmujAudio from '@/assets/audio/matching-game-audio/goatisland/rabbitmikmaq.mp3'
+import kopitAudio from '@/assets/audio/matching-game-audio/goatisland/beavermikmaw.mp3'
+import lentukAudio from '@/assets/audio/matching-game-audio/goatisland/deerorfawnmikmaq.mp3'
+import matuesAudio from '@/assets/audio/matching-game-audio/goatisland/porcupinemikmaq.mp3'
+import muinAudio from '@/assets/audio/matching-game-audio/goatisland/bearmikmaq.mp3'
+import tiamAudio from '@/assets/audio/matching-game-audio/goatisland/moosemikmaq.mp3'
+import wowkwisAudio from '@/assets/audio/matching-game-audio/goatisland/foxmikmaq.mp3'
 
 // Map Background Sections (Used as the game board)
 import island1 from '@/assets/images/island_game/map/island_1.png'
@@ -39,6 +51,7 @@ export interface Animal {
   mikmaq: string
   english: string
   image: string
+  audio: string
 }
 
 /**
@@ -47,13 +60,14 @@ export interface Animal {
  * Could eventually be added to the database for dynamic content management.
  */
 export const ANIMALS: Animal[] = [
-  { id: 'raccoon', mikmaq: 'Amaljikwej', english: 'Raccoon', image: amaljikwej },
-  { id: 'rabbit', mikmaq: 'Apli\'kmuj', english: 'Rabbit', image: aplikmuj },
-  { id: 'beaver', mikmaq: 'Kopit', english: 'Beaver', image: kopit },
-  { id: 'deer', mikmaq: 'Lentuk', english: 'Deer', image: lentuk },
-  { id: 'bear', mikmaq: 'Muin', english: 'Bear', image: muin },
-  { id: 'moose', mikmaq: 'Tia\'m', english: 'Moose', image: tiam },
-  { id: 'fox', mikmaq: 'Wowkwis', english: 'Fox', image: wowkwis },
+  { id: 'raccoon', mikmaq: 'Amaljikwej', english: 'Raccoon', image: amaljikwej, audio: amaljikwejAudio },
+  { id: 'rabbit', mikmaq: 'Apli\'kmuj', english: 'Rabbit', image: aplikmuj, audio: aplikmujAudio },
+  { id: 'beaver', mikmaq: 'Kopit', english: 'Beaver', image: kopit, audio: kopitAudio },
+  { id: 'deer', mikmaq: 'Lentuk', english: 'Deer', image: lentuk, audio: lentukAudio },
+  { id: 'bear', mikmaq: 'Muin', english: 'Bear', image: muin, audio: muinAudio },
+  { id: 'porcupine', mikmaq: 'Matues', english: 'Porcupine', image: matues, audio: matuesAudio },
+  { id: 'moose', mikmaq: 'Tia\'m', english: 'Moose', image: tiam, audio: tiamAudio },
+  { id: 'fox', mikmaq: 'Wowkwis', english: 'Fox', image: wowkwis, audio: wowkwisAudio },
 ]
 
 /**

@@ -4,12 +4,13 @@
  * Component Tests for IslandSuccessModal
  *
  * * These tests verify the isolated behavior of the Success Modal component:
- * - Rendering correct content (Mik'maq text and English subtitle)
+ * - Rendering correct content (Mik'maq text)
  * - Visibility logic (ensuring it hides/shows based on the 'opened' prop)
  * - Interaction (verifying the 'onNext' callback fires when clicked)
  * - Integration with MantineProvider
  * * Author:
  * Wenda Tan
+ * Author: Liam Jay
  */
 
 import {MantineProvider} from '@mantine/core'
@@ -36,9 +37,8 @@ describe('<IslandSuccessModal />', () => {
     // Mount the modal with opened={true}
     mountWithProvider(<IslandSuccessModal opened={true} onNext={() => {}} />)
 
-    // Check for the Mik'maq title, English subtitle, and button
-    cy.contains("Tetpaqa'q").should('be.visible')
-    cy.contains('Correct!').should('be.visible')
+    // Check for the Mik'maq title and button
+    cy.contains("Kelu'k tela'tekn!").should('be.visible')
     cy.contains("Si'owa'si").should('be.visible')
   })
 
@@ -46,7 +46,7 @@ describe('<IslandSuccessModal />', () => {
     mountWithProvider(<IslandSuccessModal opened={false} onNext={() => {}} />)
 
     // Ensure the modal content is NOT in the DOM
-    cy.contains("Tetpaqa'q").should('not.exist')
+    cy.contains("Kelu'k tela'tekn!").should('not.exist')
   })
 
   it('calls onNext when the button is clicked', () => {
