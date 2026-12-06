@@ -11,6 +11,7 @@
 import {Box, Button, Container, Group, Image, Modal, SimpleGrid, Stack, Text, Title} from '@mantine/core'
 import {useEffect, useRef, useState} from 'react'
 
+import {ExitButton} from '@/components/ExitButton'
 import boyImg from '@/assets/images/island_game/boy.png'
 import girlImg from '@/assets/images/island_game/girl.png'
 import {type Animal, ANIMALS, FINISH_MAP, GAME_LEVELS} from './island-data'
@@ -221,9 +222,15 @@ export function IslandGamePage() {
         title={`Taluisit wla waisis: ${targetAnimal?.mikmaq}?`}
         size="lg"
         centered
+        withCloseButton={false}
         styles={{content: {overflow: 'hidden'}}}
       >
         <Stack>
+          {!wrongAttempts && (
+            <Group justify="flex-end">
+              <ExitButton onClick={() => setQuizOpen(false)} />
+            </Group>
+          )}
           {wrongAttempts === 1 && (
             <Text c="purple" ta="center" fw={700}>
               Ktnu'kwalsi ap.

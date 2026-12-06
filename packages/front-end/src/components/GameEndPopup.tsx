@@ -1,6 +1,10 @@
+/**
+ * Author: Liam Jay
+ */
 import {Button, Flex, Group, Image, Modal, Text} from '@mantine/core'
 import {useDisclosure} from '@mantine/hooks'
 
+import {ExitButton} from '@/components/ExitButton'
 import PointPlaceholder from '@/assets/images/icons/terrythumbsup.jpg'
 
 export function GameEndPopup() {
@@ -21,6 +25,7 @@ export function GameEndPopup() {
         title="Results"
         centered
         size="xl"
+        withCloseButton={false}
         styles={{
           content: {
             backgroundColor: '#1a1a1a',
@@ -59,7 +64,8 @@ export function GameEndPopup() {
           ))}
         </Flex>
 
-        <Group justify="flex-end">
+        <Group justify="flex-end" align="flex-end">
+          <ExitButton onClick={close} />
           {/* placeholder function for reveal answers */}
           <Button color="red" fw={750} onClick={() => console.log('Reveal answers')}>
             Reveal Answers

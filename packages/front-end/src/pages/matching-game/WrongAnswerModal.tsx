@@ -8,9 +8,11 @@
  * and prompts the user to restart.
  *
  * Author: Wenda Tan
+ * Author: Liam Jay
  */
 import {Button, Image, Modal, Stack, Text} from '@mantine/core'
 
+import {ExitButton} from '@/components/ExitButton'
 import {toStorageUrl} from '@/utils'
 
 // --- Interface Definitions ---
@@ -37,8 +39,9 @@ export function WrongAnswerModal({
   return (
     // If it's just a warning, closing returns to game.
     // If it's game over, closing should restart.
-    <Modal opened={opened} onClose={firstAttempt ? onTryAgain : onRestart} centered radius="lg">
+    <Modal opened={opened} onClose={firstAttempt ? onTryAgain : onRestart} centered radius="lg" withCloseButton={false}>
       <Stack align="center" gap="md">
+        <ExitButton onClick={firstAttempt ? onTryAgain : onRestart} />
         {/* Branch 1: First Attempt (Warning) */}
         {firstAttempt ? (
           <>
