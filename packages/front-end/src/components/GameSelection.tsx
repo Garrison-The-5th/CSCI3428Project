@@ -6,10 +6,13 @@
  *
  * Authors: Wenda Tan
  * Edit: Alison Cook (added data-cy selector for testing)
+ * Author: Liam Jay
  */
 
 import {Button, Modal, Paper, SimpleGrid, Stack, Text, ThemeIcon} from '@mantine/core'
 import {Link} from 'react-router'
+
+import {ExitButton} from '@/components/ExitButton'
 
 import islandimg from '@/assets/images/items/IslandGameDemo.png'
 import wordmatchimg from '@/assets/images/items/MatchingGameDemo.png'
@@ -40,6 +43,7 @@ export function GameSelectionModal({opened, onClose}: GameSelectionModalProps) {
       centered
       size="lg"
       radius="lg"
+      withCloseButton={false}
     >
       {/* Layout: Uses SimpleGrid for responsiveness.
         - 1 column on mobile (base)
@@ -73,6 +77,9 @@ export function GameSelectionModal({opened, onClose}: GameSelectionModalProps) {
           icon={<Text fw={700}>A B</Text>}
         />
       </SimpleGrid>
+      <Stack align="center" mt="md">
+        <ExitButton onClick={onClose} />
+      </Stack>
     </Modal>
   )
 }

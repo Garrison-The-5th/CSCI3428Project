@@ -16,7 +16,7 @@ import {
   Tooltip
 } from '@mantine/core'
 import {useDisclosure} from '@mantine/hooks'
-import {ArrowLeftIcon, BooksIcon, CardsIcon, MagnifyingGlassIcon, SpeakerHighIcon} from '@phosphor-icons/react'
+import {BooksIcon, CardsIcon, MagnifyingGlassIcon, SpeakerHighIcon} from '@phosphor-icons/react'
 import Fuse from 'fuse.js'
 import {useRef, useState} from 'react'
 import {useLoaderData} from 'react-router'
@@ -24,9 +24,11 @@ import {useLoaderData} from 'react-router'
 import {wordsLoader} from '@/router/words.loader'
 import {toStorageUrl} from '@/utils'
 import {ColorSchemeToggle} from './ColorSchemeToggle'
+import {ExitButton} from './ExitButton'
 import {Flashcards} from './Flashcards'
 
 /**
+ * Author: Liam Jay
  * Purpose: Searchable grid of every word in the dictionary, with a switch to
  * practise them as flashcards. Used by the dictionary modal and the
  * standalone dictionary page.
@@ -56,13 +58,7 @@ export function DictionaryBrowser() {
     return (
       <Stack>
         <Group>
-          <Button
-            variant="default"
-            leftSection={<ArrowLeftIcon size={16} />}
-            onClick={() => setShowFlashcards(false)}
-          >
-            Back to dictionary
-          </Button>
+          <ExitButton onClick={() => setShowFlashcards(false)} />
         </Group>
         <Flashcards words={words} />
       </Stack>
@@ -137,8 +133,12 @@ export function Dictionary() {
         transitionProps={{transition: 'fade', duration: 200}}
         fullScreen
         centered
+        withCloseButton={false}
         scrollAreaComponent={ScrollArea.Autosize}
       >
+        <Group justify="flex-end" mb="sm">
+          <ExitButton onClick={close} />
+        </Group>
         <DictionaryBrowser />
       </Modal>
     </>

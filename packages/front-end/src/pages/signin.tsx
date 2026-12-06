@@ -2,13 +2,15 @@
  * Sign-in page for user authentication.
  *
  * @author Sean MacDougall
+ * Author: Liam Jay
  */
 
 import {BackgroundImage, Button, Center, Paper, PasswordInput, Text, TextInput} from '@mantine/core'
 import {isNotEmpty, useForm} from '@mantine/form'
-import {ArrowLeftIcon} from '@phosphor-icons/react'
 import {useState} from 'react'
-import {Link, useNavigate} from 'react-router'
+import {useNavigate} from 'react-router'
+
+import {ExitButton} from '@/components/ExitButton'
 
 import {api} from '@/api'
 
@@ -70,9 +72,9 @@ export function SigninPage() {
             <Button type="submit" fullWidth mt="xl" mb="md" radius="md">
               Sign in
             </Button>
-            <Button variant="default" fullWidth component={Link} to="/" leftSection={<ArrowLeftIcon size={16} />}>
-              Back to app
-            </Button>
+            <Center>
+              <ExitButton to="/" />
+            </Center>
           </form>
           {failed && (
             <Text c="red" size="sm" mt="md" ta="center">
