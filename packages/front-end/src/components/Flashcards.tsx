@@ -1,13 +1,17 @@
 /**
  * Purpose: Flashcards, opened from the dictionary. Browse mode steps through every word; Review mode uses spaced
  * repetition so words you miss come back sooner and words you know come back less often. Click the card to flip
- * between the Mi'kmaq word (front) and the English meaning + picture (back).
+ * between the picture + audio (front) and the Mi'kmaq word + English meaning (back). The layout is sized to the
+ * viewport so the whole deck fits on screen without scrolling.
+ *
+ * Author: Liam Jay
  */
 import type {Word} from '@/types'
 
 import {
   ActionIcon,
   Button,
+  Box,
   Container,
   Group,
   Image,
@@ -24,6 +28,7 @@ import {ArrowLeftIcon, ArrowRightIcon, CheckIcon, ShuffleIcon, XIcon} from '@pho
 import {useState} from 'react'
 
 import AudioButton from '@/components/AudioButton'
+import {ExitButton} from '@/components/ExitButton'
 import {toStorageUrl} from '@/utils'
 import {dueWords, grade, loadProgress, nextDue, saveProgress} from '@/utils/srs'
 import {allTags, filterByTags, loadTags, saveTags, setWordTags, type Tags} from '@/utils/tags'
@@ -42,35 +47,42 @@ function Card({word, flipped, onFlip}: {word: Word; flipped: boolean; onFlip: ()
     <Paper
       withBorder
       shadow="sm"
-      p="xl"
+      p="md"
       w="100%"
-      mih={380}
       onClick={onFlip}
       style={{
         cursor: 'pointer',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
-        justifyContent: 'center'
+        justifyContent: 'center',
+        flex: 1,
+        minHeight: 0,
+        maxWidth: 480,
+        maxHeight: 380,
+        overflow: 'hidden'
       }}
       role="button"
       aria-label="Flip card"
     >
       {flipped ? (
-        <Stack align="center" gap="sm">
-          <Image src={toStorageUrl(word.imagePath)} alt={word.mikmaq} h={220} fit="contain" />
-          <Text fz={32} fw={700}>
+        <Stack align="center" gap="xs">
+          <Text fz={46} fw={700} ta="center">
+            {word.mikmaq}
+          </Text>
+          <Text fz={20} c="dimmed" ta="center">
             {word.english}
           </Text>
         </Stack>
       ) : (
-        <Stack align="center" gap="sm">
-          <Text fz={46} fw={700}>
-            {word.mikmaq}
-          </Text>
-          <div onClick={e => e.stopPropagation()}>
+        <>
+          <Box style={{flex: 1, minHeight: 0, width: '100%'}}>
+            <Image src={toStorageUrl(word.imagePath)} alt={word.mikmaq} h="100%" w="100%" fit="contain" />
+          </Box>
+          <Box pt="xs" onClick={e => e.stopPropagation()}>
             <AudioButton src={toStorageUrl(word.audioPath)} variant="light" size="lg" aria-label="Play audio" />
-          </div>
-        </Stack>
+          </Box>
+        </>
       )}
     </Paper>
   )
@@ -117,8 +129,8 @@ function Browse({words, tags, onTag}: {words: Word[]; tags: Tags; onTag: (id: st
   }
 
   return (
-    <Stack align="center" gap="md">
-      <Text c="dimmed" size="sm">
+    <Stack align="center" gap="xs" style={{flex: 1, minHeight: 0}}>
+      <Text c="dimmed" size="xs">
         Click the card to flip it
       </Text>
 
@@ -127,7 +139,7 @@ function Browse({words, tags, onTag}: {words: Word[]; tags: Tags; onTag: (id: st
       <TagEditor word={deck[index]} tags={tags} suggestions={allTags(tags)} onChange={t => onTag(deck[index].id, t)} />
 
       <Progress value={((index + 1) / deck.length) * 100} w="100%" size="sm" />
-      <Text size="sm">
+      <Text size="xs">
         {index + 1} / {deck.length}
       </Text>
 
@@ -177,8 +189,8 @@ function Review({words, tags, onTag}: {words: Word[]; tags: Tags; onTag: (id: st
   }
 
   return (
-    <Stack align="center" gap="md">
-      <Text c="dimmed" size="sm">
+    <Stack align="center" gap="xs" style={{flex: 1, minHeight: 0}}>
+      <Text c="dimmed" size="xs">
         Flip the card, then tell us if you knew it
       </Text>
 
@@ -187,7 +199,7 @@ function Review({words, tags, onTag}: {words: Word[]; tags: Tags; onTag: (id: st
       <TagEditor word={queue[0]} tags={tags} suggestions={allTags(tags)} onChange={t => onTag(queue[0].id, t)} />
 
       <Progress value={((total - queue.length) / total) * 100} w="100%" size="sm" />
-      <Text size="sm">{queue.length} left</Text>
+      <Text size="xs">{queue.length} left</Text>
 
       <Group>
         <Button
@@ -213,7 +225,7 @@ function Review({words, tags, onTag}: {words: Word[]; tags: Tags; onTag: (id: st
   )
 }
 
-export function Flashcards({words}: {words: Word[]}) {
+export function Flashcards({words, onExit}: {words: Word[]; onExit: () => void}) {
   const [mode, setMode] = useState('browse')
   const [tags, setTags] = useState(loadTags)
   const [selected, setSelected] = useState<string[]>([])
@@ -237,9 +249,18 @@ export function Flashcards({words}: {words: Word[]}) {
   }
 
   return (
-    <Container size="xl" py="xl">
-      <Stack align="center" gap="md">
-        <Title order={2}>Flashcards</Title>
+    <Container
+      size="xl"
+      w="100%"
+      // fills its (fixed-size) parent so nothing scrolls
+      style={{display: 'flex', flexDirection: 'column', height: '100%'}}
+    >
+      <Stack align="center" gap="xs" style={{flex: 1, minHeight: 0}}>
+        <Group w="100%" justify="space-between" align="flex-start" wrap="nowrap">
+          <Box w={60} />
+          <Title order={3}>Flashcards</Title>
+          <ExitButton onClick={onExit} />
+        </Group>
         <SegmentedControl
           value={mode}
           onChange={setMode}

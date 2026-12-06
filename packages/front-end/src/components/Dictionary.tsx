@@ -3,6 +3,7 @@ import type {Word} from '@/types'
 import {
   ActionIcon,
   Badge,
+  Box,
   Button,
   Group,
   Image,
@@ -56,12 +57,21 @@ export function DictionaryBrowser() {
 
   if (showFlashcards) {
     return (
-      <Stack>
-        <Group>
-          <ExitButton onClick={() => setShowFlashcards(false)} />
-        </Group>
-        <Flashcards words={words} />
-      </Stack>
+      // pinned between the fixed header and footer so the whole deck fits without scrolling
+      <Box
+        pos="fixed"
+        left={0}
+        right={0}
+        bg="var(--mantine-color-body)"
+        style={{
+          top: 'var(--app-shell-header-height, 0px)',
+          bottom: 'var(--app-shell-footer-height, 0px)',
+          zIndex: 100,
+          overflow: 'hidden'
+        }}
+      >
+        <Flashcards words={words} onExit={() => setShowFlashcards(false)} />
+      </Box>
     )
   }
 
