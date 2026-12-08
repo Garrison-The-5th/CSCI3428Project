@@ -1,0 +1,50 @@
+/* Each slot is absolutely positioned over one cell of the Grid.png vine frame */
+.slot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3%;
+}
+
+.panel {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+}
+
+.panel:hover,
+.panel:focus-visible {
+  /* Small zoom so a drawing that fills its cell doesn't swallow the vines */
+  transform: scale(1.08);
+}
+
+.placeholder {
+  composes: panel;
+  cursor: not-allowed;
+  opacity: 0.6;
+  /* The placeholder is an opaque watercolour square; fade its edges out so it
+     reads as a soft wash inside the cell instead of a visible box */
+  object-fit: cover;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+}
+
+.placeholder:hover {
+  transform: none;
+}
+
+/* On the two-column desktop layout, keep the board short enough that the whole
+   game panel fits between the header and footer (panel + page padding take ~140px). */
+@media (min-width: 62em) {
+  .board {
+    max-width: min(550px, calc(var(--app-height) - 140px)) !important;
+  }
+}
+
+/* The placeholder art is very light; tone it down so it doesn't glare in dark mode */
+:global([data-mantine-color-scheme='dark']) .placeholder {
+  opacity: 0.3;
+}
