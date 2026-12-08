@@ -6,9 +6,11 @@
  * - Each level shows 3 options: the correct animal plus 2 wrong ones.
  * - Wrong options are taken from animals that have NOT already been a correct
  *   answer in an earlier level. If there are not enough of those left (we have
- *   7 animals and 7 levels), the remaining slots are filled with animals from
+ *   8 animals and 7 levels), the remaining slots are filled with animals from
  *   earlier levels so every quiz still has 3 options.
  * - The order of the options is shuffled on every level.
+ *
+ * Author: Liam Jay
  */
 
 import type {Animal} from './island-data'

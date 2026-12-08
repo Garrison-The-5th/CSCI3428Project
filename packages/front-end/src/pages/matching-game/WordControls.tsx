@@ -29,7 +29,7 @@ export function WordControls({displayText, roundDisplay, playAudio}: WordControl
       <Button onClick={playAudio} size="lg" color="blue">
         <Stack gap={0} align="center">
           <Text span size="lg" fw={700} lh={1.2}>
-            Almila'si
+            Mila'si
           </Text>
           <Text span size="10px" fw={200} lh={1}>
             Play Audio

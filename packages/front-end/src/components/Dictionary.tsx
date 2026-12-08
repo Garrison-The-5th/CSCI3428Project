@@ -3,6 +3,7 @@ import type {Word} from '@/types'
 import {
   ActionIcon,
   Badge,
+  Box,
   Button,
   Group,
   Image,
@@ -16,7 +17,7 @@ import {
   Tooltip
 } from '@mantine/core'
 import {useDisclosure} from '@mantine/hooks'
-import {ArrowLeftIcon, BooksIcon, CardsIcon, MagnifyingGlassIcon, SpeakerHighIcon} from '@phosphor-icons/react'
+import {BooksIcon, CardsIcon, MagnifyingGlassIcon, SpeakerHighIcon} from '@phosphor-icons/react'
 import Fuse from 'fuse.js'
 import {useRef, useState} from 'react'
 import {useLoaderData} from 'react-router'
@@ -24,9 +25,11 @@ import {useLoaderData} from 'react-router'
 import {wordsLoader} from '@/router/words.loader'
 import {toStorageUrl} from '@/utils'
 import {ColorSchemeToggle} from './ColorSchemeToggle'
+import {ExitButton} from './ExitButton'
 import {Flashcards} from './Flashcards'
 
 /**
+ * Author: Liam Jay
  * Purpose: Searchable grid of every word in the dictionary, with a switch to
  * practise them as flashcards. Used by the dictionary modal and the
  * standalone dictionary page.
@@ -54,18 +57,21 @@ export function DictionaryBrowser() {
 
   if (showFlashcards) {
     return (
-      <Stack>
-        <Group>
-          <Button
-            variant="default"
-            leftSection={<ArrowLeftIcon size={16} />}
-            onClick={() => setShowFlashcards(false)}
-          >
-            Back to dictionary
-          </Button>
-        </Group>
-        <Flashcards words={words} />
-      </Stack>
+      // pinned between the fixed header and footer so the whole deck fits without scrolling
+      <Box
+        pos="fixed"
+        left={0}
+        right={0}
+        bg="var(--mantine-color-body)"
+        style={{
+          top: 'var(--app-shell-header-height, 0px)',
+          bottom: 'var(--app-shell-footer-height, 0px)',
+          zIndex: 100,
+          overflow: 'hidden'
+        }}
+      >
+        <Flashcards words={words} onExit={() => setShowFlashcards(false)} />
+      </Box>
     )
   }
 
@@ -88,9 +94,8 @@ export function DictionaryBrowser() {
           p="4px 16px"
         >
           <Stack gap={0} align="center" p="2px">
-            {/* TODO: placeholder until an official Mi'kmaq translation is provided by a translator */}
             <Text size="sm" fw={500}>
-              [Mi'kmaq translation needed]
+              Eknua'tmkewe'l
             </Text>
             <Text size="12px" style={{opacity: 0.8}}>
               Flashcards
@@ -137,8 +142,12 @@ export function Dictionary() {
         transitionProps={{transition: 'fade', duration: 200}}
         fullScreen
         centered
+        withCloseButton={false}
         scrollAreaComponent={ScrollArea.Autosize}
       >
+        <Group justify="flex-end" mb="sm">
+          <ExitButton onClick={close} />
+        </Group>
         <DictionaryBrowser />
       </Modal>
     </>

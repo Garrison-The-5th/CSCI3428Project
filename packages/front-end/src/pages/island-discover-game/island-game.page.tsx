@@ -5,14 +5,17 @@
  * and answer Mik'maq language animal words to progress through levels.
  *
  * Author: Wenda Tan
+ * Author: Liam Jay
  */
 
 import {Box, Button, Container, Group, Image, Modal, SimpleGrid, Stack, Text, Title} from '@mantine/core'
-import {useRef, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 
+import {Bilingual} from '@/components/Bilingual'
+import {ExitButton} from '@/components/ExitButton'
 import boyImg from '@/assets/images/island_game/boy.png'
 import girlImg from '@/assets/images/island_game/girl.png'
-import {ANIMALS, FINISH_MAP, GAME_LEVELS} from './island-data'
+import {type Animal, ANIMALS, FINISH_MAP, GAME_LEVELS} from './island-data'
 import {IslandSuccessModal} from './IslandSuccessModal'
 import {generateAnimalGame} from './island-randomizer'
 
@@ -50,6 +53,10 @@ export function IslandGamePage() {
   const [showSuccessModal, setShowSuccessModal] = useState(false)
 
   const mapRef = useRef<HTMLDivElement>(null)
+  // One shared player, so a new click cuts off the previous clip instead of overlapping it
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => () => audioRef.current?.pause(), [])
 
   const currentLevel = GAME_LEVELS[currentLevelIdx]
   const targetAnimal = game.correctAnswers[currentLevelIdx]
@@ -75,8 +82,16 @@ export function IslandGamePage() {
     setShowSuccessModal(false)
   }
 
-  const handleOptionClick = (selectedId: string) => {
-    if (selectedId === targetAnimal.id) {
+  const playAudio = (clip: string) => {
+    audioRef.current ??= new Audio()
+    audioRef.current.src = clip
+    audioRef.current.play().catch(() => {})
+  }
+
+  const handleOptionClick = (selected: Animal) => {
+    playAudio(selected.audio)
+
+    if (selected.id === targetAnimal.id) {
       // 1. Close the quiz
       setQuizOpen(false)
       // 2. Reset wrong attempts
@@ -141,7 +156,7 @@ export function IslandGamePage() {
             >
               <Image src={boyImg} w={{base: 120, md: 180}} />
               <Button size="lg" fullWidth>
-                Almila'si
+                Mila'si
               </Button>
             </Stack>
             <Stack
@@ -151,7 +166,7 @@ export function IslandGamePage() {
             >
               <Image src={girlImg} w={{base: 120, md: 180}} />
               <Button size="lg" fullWidth>
-                Almila'si
+                Mila'si
               </Button>
             </Stack>
           </Group>
@@ -175,7 +190,7 @@ export function IslandGamePage() {
         </Stack>
 
         <Button variant="subtle" size="xs" color="gray" onClick={handleChangeCharacter}>
-          Change Character
+          <Bilingual mikmaq="Sa'se'wa'lsi" english="Change Character" />
         </Button>
       </Group>
 
@@ -185,10 +200,7 @@ export function IslandGamePage() {
       <Modal opened={showGameOver} onClose={() => {}} withCloseButton={false} centered title="">
         <Stack align="center">
           <Text c="green" fw={700} size="xl">
-            Kjinu'kwalsi Ap
-          </Text>
-          <Text c="green" fw={700} size="10px">
-            Try Again
+            Me' mna'q
           </Text>
           <Text ta="center">Tetpaqa'q:</Text>
           <Image src={targetAnimal?.image} w={120} fit="contain" />
@@ -196,7 +208,7 @@ export function IslandGamePage() {
             {targetAnimal?.mikmaq}
           </Text>
           <Button fullWidth onClick={restartGame} color="green">
-            Almila'si
+            Mila'si Ap
           </Button>
         </Stack>
       </Modal>
@@ -211,12 +223,18 @@ export function IslandGamePage() {
         title={`Taluisit wla waisis: ${targetAnimal?.mikmaq}?`}
         size="lg"
         centered
+        withCloseButton={false}
         styles={{content: {overflow: 'hidden'}}}
       >
         <Stack>
+          {!wrongAttempts && (
+            <Group justify="flex-end">
+              <ExitButton onClick={() => setQuizOpen(false)} />
+            </Group>
+          )}
           {wrongAttempts === 1 && (
             <Text c="purple" ta="center" fw={700}>
-              Kjinu'kwalsi Ap (Try Again)
+              Me' mna'q
             </Text>
           )}
           <SimpleGrid cols={{base: 1, sm: 3}}>
@@ -224,7 +242,7 @@ export function IslandGamePage() {
               <Stack
                 key={animal.id}
                 align="center"
-                onClick={() => handleOptionClick(animal.id)}
+                onClick={() => handleOptionClick(animal)}
                 p="xs"
                 style={{
                   cursor: 'pointer',
@@ -276,10 +294,10 @@ export function IslandGamePage() {
               </Title>
               <Group mt="md">
                 <Button size="xl" onClick={restartGame}>
-                  Almila'si
+                  Mila'si Ap
                 </Button>
                 <Button size="xl" variant="outline" onClick={handleChangeCharacter}>
-                  Pick Character
+                  <Bilingual mikmaq="Sa'se'wa'lsi" english="Pick Character" />
                 </Button>
               </Group>
             </Stack>

@@ -27,7 +27,7 @@ export function CorrectAnswerModal({opened, onNext}: CorrectAnswerModalProps) {
         </Text>
 
         <Button onClick={onNext} color="green" size="lg" fullWidth radius="md">
-          Si'owa'si - Next Word
+          Piluey - Next Word
         </Button>
       </Stack>
     </Modal>

@@ -4,6 +4,7 @@
  * @author Sean MacDougall
  */
 
+import {Bilingual} from '@/components/Bilingual'
 import type {adminLoader} from '@/router/admin.loader'
 import type {Word} from '@/types'
 import type {ModalProps, TableData} from '@mantine/core'
@@ -108,7 +109,7 @@ export function AdminPage() {
         <Group justify="space-between">
           <Group>
             <Button component={Link} to="/" leftSection={<ArrowLeftIcon size={16} />} variant="default">
-              Back to app
+              <Bilingual mikmaq="Apaja'si" english="Back to app" />
             </Button>
             <Text c="dimmed" size="lg" fw="bold">
               Hello, {user.name}
