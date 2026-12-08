@@ -38,15 +38,15 @@ describe('<IslandSuccessModal />', () => {
     mountWithProvider(<IslandSuccessModal opened={true} onNext={() => {}} />)
 
     // Check for the Mik'maq title and button
-    cy.contains("Kelu'k tela'tekn!").should('be.visible')
-    cy.contains("Si'owa'si").should('be.visible')
+    cy.contains("Kelu'lk tela'teken!").should('be.visible')
+    cy.contains("Si'awi Mila'si").should('be.visible')
   })
 
   it('is hidden when opened={false}', () => {
     mountWithProvider(<IslandSuccessModal opened={false} onNext={() => {}} />)
 
     // Ensure the modal content is NOT in the DOM
-    cy.contains("Kelu'k tela'tekn!").should('not.exist')
+    cy.contains("Kelu'lk tela'teken!").should('not.exist')
   })
 
   it('calls onNext when the button is clicked', () => {
@@ -56,7 +56,7 @@ describe('<IslandSuccessModal />', () => {
     mountWithProvider(<IslandSuccessModal opened={true} onNext={onNextSpy} />)
 
     // 2. Click the button
-    cy.contains("Si'owa'si").click()
+    cy.contains("Si'awi Mila'si").click()
 
     // 3. Verify the spy was called exactly once
     cy.get('@onNextSpy').should('have.been.calledOnce')

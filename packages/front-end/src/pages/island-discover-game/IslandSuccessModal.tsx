@@ -16,11 +16,11 @@ export function IslandSuccessModal({opened, onNext}: IslandSuccessModalProps) {
     <Modal opened={opened} onClose={() => {}} withCloseButton={false} centered radius="lg" size="sm">
       <Stack align="center" gap="lg" py="md">
         <Title order={2} c="green" ta="center" style={{fontSize: '2.5rem'}}>
-          Kelu'k tela'tekn!
+          Kelu'lk tela'teken!
         </Title>
 
         <Button onClick={onNext} color="green" size="lg" fullWidth radius="md">
-          Si'owa'si
+          Si'awi Mila'si
         </Button>
       </Stack>
     </Modal>

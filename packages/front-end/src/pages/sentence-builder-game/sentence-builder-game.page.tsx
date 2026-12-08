@@ -21,6 +21,7 @@ import {
 } from "@mantine/core";
 import { useMemo, useState } from "react";
 
+import { Bilingual } from "@/components/Bilingual";
 import MatchingGameBackground from "@/assets/images/items/MatchingGameBackground.jpeg";
 import { ScoreBeads } from "@/pages/matching-game/ScoreBeads";
 import { audioFor, SENTENCES, WORDS, type Word } from "./sentence-data";
@@ -125,7 +126,9 @@ export function SentenceBuilderGame() {
         }}
       >
         <Stack gap="sm" align="center">
-          <Title order={2}>Sentence Builder</Title>
+          <Title order={2}>
+            <Bilingual mikmaq="Klusuaqn Nasmisko'tasikl" english="Sentence Builder" />
+          </Title>
           <Group w="100%" gap="sm" wrap="nowrap">
             <Progress
               flex={1}
@@ -147,7 +150,7 @@ export function SentenceBuilderGame() {
               </Title>
               <ScoreBeads score={score} />
               <Button size="lg" onClick={start}>
-                Play again
+                <Bilingual mikmaq="Mila'si Ap" english="Play again" />
               </Button>
             </Stack>
           ) : (
@@ -213,7 +216,11 @@ export function SentenceBuilderGame() {
               <Group justify="center" gap="sm" mih={36}>
                 {result === "correct" && (
                   <Button onClick={next}>
-                    {round + 1 >= order.length ? "Finish" : "Next"}
+                    {round + 1 >= order.length ? (
+                      "Finish"
+                    ) : (
+                      <Bilingual mikmaq="Piluey" english="Next" />
+                    )}
                   </Button>
                 )}
                 <Text
@@ -221,8 +228,8 @@ export function SentenceBuilderGame() {
                   fw={700}
                   aria-live="polite"
                 >
-                  {result === "correct" && "Kelu'k tela'tekn!"}
-                  {result === "wrong" && "Ktnu'kwalsi ap!"}
+                  {result === "correct" && "Kelu'lk tela'teken!"}
+                  {result === "wrong" && "Me' mna'q!"}
                 </Text>
               </Group>
 

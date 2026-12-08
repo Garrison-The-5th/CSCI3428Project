@@ -62,8 +62,8 @@ describe('Goat Island Game E2E', () => {
     // 1. Verify Success Modal appears
     cy.contains('Tetpaqa\'q').should('be.visible') // "Correct!"
     
-    // 2. Click "Next Level" (Si'owa'si)
-    cy.contains('Si\'owa\'si').click()
+    // 2. Click "Next Level" (Si'awi Mila'si)
+    cy.contains("Si'awi Mila'si").click()
 
     // Verify we are now on Level 2
     cy.contains('Level 2').should('be.visible')
@@ -86,7 +86,7 @@ describe('Goat Island Game E2E', () => {
     })
 
     // Verify "Try Again" text appears
-    cy.contains("Kjinu'kwalsi Ap").should('be.visible')
+    cy.contains("Me' mna'q").should('be.visible')
   })
 
   it('testing local storage for character choice', () => {

@@ -338,7 +338,7 @@ export function WordMatchGame() {
           {/* Left */}
           <Stack justify="flex-start" gap="lg">
             <Select
-              label="Select month"
+              label="Tepknusetewe'l (Month)"
               value={selectedMonth}
               onChange={value => setSelectedMonth((value as Month) || 'September')}
               data={Object.entries(wordsByMonth).map(([month]) => {

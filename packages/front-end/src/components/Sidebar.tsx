@@ -40,6 +40,7 @@ const links: SidebarLink[] = [
   {label: 'Home Page', description: "Apaja'si Nikantuk", icon: HouseIcon, link: '/'},
   {
     label: 'Games',
+    description: "Milita'mkewe'l",
     icon: GameControllerIcon,
     children: [
       {label: 'Word Match', description: 'Klusuwaqnminal', icon: PuzzlePieceIcon, link: '/matching-game'},
@@ -49,8 +50,12 @@ const links: SidebarLink[] = [
         icon: PawPrintIcon,
         link: '/eskasoni-island-game'
       },
-      // No Mi'kmaq title yet for this game, so only the English name is shown
-      {label: 'Sentence Builder', icon: TextAaIcon, link: '/sentence-builder-game'}
+      {
+        label: 'Sentence Builder',
+        description: "Klusuaqn Nasmisko'tasikl",
+        icon: TextAaIcon,
+        link: '/sentence-builder-game'
+      }
     ]
   },
   {label: 'Admin Login', icon: SignInIcon, link: '/admin/signin'},
@@ -87,6 +92,7 @@ export function Sidebar({onNavigate}: {onNavigate?: () => void}) {
         <NavLink
           key={item.label}
           label={item.label}
+          description={item.description}
           leftSection={icon}
           defaultOpened={childActive}
           active={childActive}

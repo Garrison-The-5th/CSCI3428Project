@@ -28,7 +28,7 @@ export function GameEndPopup({opened, onNewGame}: GameEndPopupProps) {
       <Modal
         opened={opened}
         onClose={onNewGame}
-        title="Kelulktelatekn"
+        title="Kelu'lk tela'teken"
         centered
         withCloseButton={false}
         size="lg"

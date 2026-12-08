@@ -18,8 +18,8 @@ describe('Homepage E2E', () => {
 
   it('plays the word match game and returns home', () => {
 
-    // The games are the circle buttons under the "Almila'si" heading
-    cy.contains("Almila'si").should('be.visible')
+    // The games are the circle buttons under the "Mila'si" heading
+    cy.contains("Mila'si").should('be.visible')
 
     // Select word match
     cy.get('[data-cy="play-button-words"]').click()
@@ -34,14 +34,14 @@ describe('Homepage E2E', () => {
     cy.contains('Apaja\'si Nikantuk').closest('a').click({ force: true })
 
     // Verify we're back by checking the game buttons are visible again
-    cy.contains("Almila'si").should('be.visible')
+    cy.contains("Mila'si").should('be.visible')
     cy.get('[data-cy="play-button-words"]').should('be.visible')
   })
 
   it('plays the Goat Island game and returns home', () => {
 
-    // The games are the circle buttons under the "Almila'si" heading
-    cy.contains("Almila'si").should('be.visible')
+    // The games are the circle buttons under the "Mila'si" heading
+    cy.contains("Mila'si").should('be.visible')
 
     // Select Goat Island
     cy.get('[data-cy="play-button-goat-island-animals"]').click()
@@ -57,7 +57,7 @@ describe('Homepage E2E', () => {
     cy.contains('Apaja\'si Nikantuk').closest('a').click({ force: true })
 
     // Verify we're back by checking the game buttons are visible again
-    cy.contains("Almila'si").should('be.visible')
+    cy.contains("Mila'si").should('be.visible')
     cy.get('[data-cy="play-button-words"]').should('be.visible')
   })
 });

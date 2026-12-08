@@ -20,8 +20,8 @@ const URL = 'http://localhost:5173/sentence-builder-game'
 const BANK = '[data-cy=sentence-bank]'
 // The score is shown as one bead per point
 const BEAD = 'div[style*="background-color: var(--mantine-color-bead-6)"]'
-const CORRECT_TEXT = "Kelu'k tela'tekn!"
-const WRONG_TEXT = "Ktnu'kwalsi ap!"
+const CORRECT_TEXT = "Kelu'lk tela'teken!"
+const WRONG_TEXT = "Me' mna'q!"
 
 // Correct word for each round, in order, when Math.random returns 0
 const ANSWERS = [
@@ -69,7 +69,7 @@ describe('Sentence Builder validation', () => {
     choice(ANSWERS[0]).click()
     cy.contains(CORRECT_TEXT).should('be.visible')
     cy.get(BEAD).should('have.length', 1)
-    cy.contains('button', /^Next$/).should('be.visible')
+    cy.contains('button', /^Piluey/).should('be.visible')
   })
 
   it('LJ-VT-3 and LJ-VT-5: shows Finish on the last round, and Play again resets the game', () => {
@@ -78,7 +78,7 @@ describe('Sentence Builder validation', () => {
       choice(answer).click()
       cy.get(BEAD).should('have.length', round + 1)
       const isLast = round === ANSWERS.length - 1
-      cy.contains('button', isLast ? /^Finish$/ : /^Next$/).click()
+      cy.contains('button', isLast ? /^Finish$/ : /^Piluey/).click()
     })
 
     cy.get('[data-cy=sentence-finished]').should('be.visible')

@@ -10,6 +10,7 @@ import {isNotEmpty, useForm} from '@mantine/form'
 import {useState} from 'react'
 import {useNavigate} from 'react-router'
 
+import {Bilingual} from '@/components/Bilingual'
 import {ExitButton} from '@/components/ExitButton'
 
 import {api} from '@/api'
@@ -50,7 +51,7 @@ export function SigninPage() {
       <Center pt={150}>
         <Paper withBorder shadow="sm" p="lg" w={500}>
           <Text size="lg" fw="bold" ta="center">
-            Welcome back!
+            <Bilingual mikmaq="Pjila'si" english="Welcome back!" />
           </Text>
           <form onSubmit={form.onSubmit(onSubmit)}>
             <TextInput
