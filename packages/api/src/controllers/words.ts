@@ -47,6 +47,18 @@ const createWordSchema = z.object({
   startMonth: z.enum(Month)
 })
 
+// delete any files multer already saved for this request (used when the request ends up being rejected)
+const removeUploaded = (req: Express.Request) => {
+  const files = req.files as Uploaded | undefined
+  for (const file of [...(files?.image ?? []), ...(files?.audio ?? [])]) {
+    fs.rmSync(path.join('public', file.filename), {force: true})
+  }
+}
+
+// Prisma error code for a violated unique constraint (e.g. a word that already exists)
+const isUniqueViolation = (error: unknown) =>
+  typeof error === 'object' && error !== null && 'code' in error && error.code === 'P2002'
+
 const getFiles = (req: Express.Request) => {
   const files = req.files as Uploaded | undefined
   const imagePath = files?.image?.[0]?.filename
@@ -58,6 +70,7 @@ const getFiles = (req: Express.Request) => {
 words.post('/', requireAuth, upload, async (req, res) => {
   const {data, error} = createWordSchema.safeParse(req.body)
   if (!data) {
+    removeUploaded(req)
     return res.status(400).json({error})
   }
 
@@ -65,41 +78,55 @@ words.post('/', requireAuth, upload, async (req, res) => {
 
   const {imagePath, audioPath} = getFiles(req)
   if (!imagePath || !audioPath) {
+    removeUploaded(req)
     return res.status(400).json({error: 'Missing required uploaded files'})
   }
 
-  const newWord = await prisma.word.create({
-    data: {mikmaq, english, startMonth, imagePath, audioPath, userId: req.user!}
-  })
-  return res.status(201).json(newWord)
+  try {
+    const newWord = await prisma.word.create({
+      data: {mikmaq, english, startMonth, imagePath, audioPath, userId: req.user!}
+    })
+    return res.status(201).json(newWord)
+  } catch (e) {
+    // the word was not created, so don't leave its uploaded files behind
+    removeUploaded(req)
+    if (isUniqueViolation(e)) {
+      return res.status(409).json({error: `The word "${mikmaq}" already exists.`})
+    }
+    throw e
+  }
 })
 
 words.patch('/:wordId', requireAuth, upload, async (req, res) => {
   const {wordId} = req.params
   const {data, error} = createWordSchema.partial().safeParse(req.body)
   if (!data) {
+    removeUploaded(req)
     return res.status(400).json({error})
   }
 
   const {imagePath, audioPath} = getFiles(req)
 
-  if (imagePath) {
-    const {imagePath: oldImagePath} = await prisma.word.findUniqueOrThrow({
-      where: {id: wordId},
-      select: {imagePath: true}
-    })
-    fs.rmSync(path.join('public', oldImagePath))
+  let word
+  let old
+  try {
+    // remember the files being replaced, but only delete them once the update has succeeded
+    if (imagePath || audioPath) {
+      old = await prisma.word.findUniqueOrThrow({where: {id: wordId}, select: {imagePath: true, audioPath: true}})
+    }
+    word = await prisma.word.update({where: {id: wordId}, data: {...data, imagePath, audioPath}})
+  } catch (e) {
+    // the word was not updated, so don't leave the newly uploaded files behind
+    removeUploaded(req)
+    if (isUniqueViolation(e)) {
+      return res.status(409).json({error: `The word "${data.mikmaq}" already exists.`})
+    }
+    throw e
   }
 
-  if (audioPath) {
-    const {audioPath: oldAudioPath} = await prisma.word.findUniqueOrThrow({
-      where: {id: wordId},
-      select: {audioPath: true}
-    })
-    fs.rmSync(path.join('public', oldAudioPath))
-  }
+  if (old && imagePath) fs.rmSync(path.join('public', old.imagePath), {force: true})
+  if (old && audioPath) fs.rmSync(path.join('public', old.audioPath), {force: true})
 
-  const word = await prisma.word.update({where: {id: wordId}, data: {...data, imagePath, audioPath}})
   return res.json({word})
 })
 
