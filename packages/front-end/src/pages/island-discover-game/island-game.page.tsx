@@ -246,7 +246,7 @@ export function IslandGamePage() {
                 p="xs"
                 style={{
                   cursor: 'pointer',
-                  border: '2px solid #eee',
+                  border: '2px solid var(--mantine-color-default-border)',
                   borderRadius: 8,
                   transition: 'background 0.2s'
                 }}
@@ -287,9 +287,9 @@ export function IslandGamePage() {
               left={0}
               w="100%"
               h="100%"
-              bg="rgba(255,255,255,0.6)"
+              bg="color-mix(in srgb, var(--mantine-color-body) 60%, transparent)"
             >
-              <Title order={1} c="green" style={{textShadow: '2px 2px white', fontSize: '3rem'}}>
+              <Title order={1} c="green" style={{textShadow: '2px 2px var(--mantine-color-body)', fontSize: '3rem'}}>
                 Kisu'lkw!
               </Title>
               <Group mt="md">

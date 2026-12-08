@@ -290,7 +290,8 @@ export function WordMatchGame() {
       style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}
     >
       <Paper
-        bg="rgba(255, 255, 255, 0.85)"
+        // Theme-aware translucent panel so text stays readable in light and dark mode
+        bg="color-mix(in srgb, var(--mantine-color-body) 85%, transparent)"
         // Responsive width: 100% on mobile, up to 1200px on desktop
         w={{base: '100%', md: 1200}}
         maw="100%"
@@ -298,14 +299,6 @@ export function WordMatchGame() {
         radius="xl"
         shadow="xl"
       >
-        <Stack gap="10px" mb="lg">
-          <Title order={1} ta="center" fw={1300}>
-            Klusuwaqnminal
-          </Title>
-          <Text ta="center" c="dimmed" fs="italic">
-            Word Match
-          </Text>
-        </Stack>
 
         {/* 1. Victory Popup (End of Month) */}
         <GameEndPopup opened={state.gameEnd} onNewGame={newGame} />
@@ -334,9 +327,18 @@ export function WordMatchGame() {
             Mobile: Stack (1 column)
             Desktop: Grid (2 columns)
         */}
-        <SimpleGrid cols={{base: 1, md: 2}} spacing={{base: 'lg', md: 'xl'}}>
+        <SimpleGrid cols={{base: 1, md: 2}} spacing={{base: 'lg', md: 'xl'}} style={{alignItems: 'center'}}>
           {/* Left */}
           <Stack justify="flex-start" gap="lg">
+            {/* Title sits in the left column so the board can use the full panel height */}
+            <Stack gap="10px">
+              <Title order={1} ta="center" fw={1300}>
+                Klusuwaqnminal
+              </Title>
+              <Text ta="center" c="dimmed" fs="italic">
+                Word Match
+              </Text>
+            </Stack>
             <Select
               label="Tepknusetewe'l (Month)"
               value={selectedMonth}
@@ -366,7 +368,7 @@ export function WordMatchGame() {
             </Box>
 
             {/* Use a Card look for the active word control */}
-            <Paper withBorder p="md" radius="md" bg="white">
+            <Paper withBorder p="md" radius="md" bg="var(--mantine-color-body)">
               <WordControls displayText={state.displayText} roundDisplay={roundDisplay} playAudio={playAudio} />
             </Paper>
           </Stack>

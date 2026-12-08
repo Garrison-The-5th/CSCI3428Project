@@ -10,11 +10,13 @@
 
 import type {Word} from '@/types'
 
-import {AspectRatio, BackgroundImage, Box, SimpleGrid} from '@mantine/core'
+import {AspectRatio, BackgroundImage, Box} from '@mantine/core'
 
 import gridImage from '@/assets/images/items/Grid.png'
 import placeholderImage from '@/assets/images/items/Random.jpg'
 import {toStorageUrl} from '@/utils'
+import classes from './WordGrid.module.css'
+import {useTrimmedImage} from './useTrimmedImage'
 
 interface WordGridProps {
   /** Array of Word objects to display. Null entries represent empty slots. */
@@ -39,49 +41,67 @@ export function WordGrid({words, handleSelection}: WordGridProps) {
   })
 
   // 2. Render Layout
+  // Each panel is placed over its own cell of the vine frame (see CELL_COLUMNS / CELL_ROWS)
   return (
-    <Box w="100%" maw={550} mx="auto">
+    <Box w="100%" maw={550} mx="auto" className={classes.board}>
       <AspectRatio ratio={1}>
-        <BackgroundImage src={gridImage} pos="relative" w="100%" h="100%" p={{base: 20, xs: 30, md: 33}}>
-          <Box w="100%" h="100%" style={{display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <SimpleGrid cols={3} w="100%" spacing={{base: 'md', sm: 'xl', md: 30}}>
-              {panels}
-            </SimpleGrid>
-          </Box>
+        <BackgroundImage src={gridImage} pos="relative" w="100%" h="100%">
+          {panels.map((panel, index) => {
+            const col = CELL_COLUMNS[index % 3]
+            const row = CELL_ROWS[Math.floor(index / 3)]
+            return (
+              <Box
+                key={index}
+                className={classes.slot}
+                style={{left: `${col.start}%`, width: `${col.size}%`, top: `${row.start}%`, height: `${row.size}%`}}
+              >
+                {panel}
+              </Box>
+            )
+          })}
         </BackgroundImage>
       </AspectRatio>
     </Box>
   )
 }
 
-// --- Styles ---
+// --- Layout ---
 
-/** * Shared styles for both active panels and placeholders
- * to ensure consistent alignment.
+/**
+ * Inner edges of each cell in Grid.png, as percentages of the image size.
+ * The vine frame is hand-drawn and its cells are NOT evenly sized (the middle
+ * column is wider), so an evenly spaced grid drifts off the cells. These values
+ * were measured from the bar positions in the image (x: 44/319/626/898 of 950,
+ * y: 41/325/601/888 of 947), inset to clear the vines. Re-measure if Grid.png changes.
  */
-const panelStyle: React.CSSProperties = {
-  width: '100%',
-  aspectRatio: '1',
-  objectFit: 'contain',
-  borderRadius: 12,
-  cursor: 'pointer',
-  transition: 'transform 0.2s ease-in-out'
-}
+const CELL_COLUMNS = [
+  {start: 6.5, size: 25.2},
+  {start: 35.5, size: 28.5},
+  {start: 67.8, size: 24.8}
+]
+const CELL_ROWS = [
+  {start: 6.2, size: 26.2},
+  {start: 36.2, size: 25.3},
+  {start: 65.4, size: 26.5}
+]
 
 /**
  * Renders a clickable game piece (Animal/Item).
- * Handles the hover zoom effect.
+ * The image is trimmed to its visible drawing so it fills the cell (see useTrimmedImage).
+ * Hover zoom is handled in WordGrid.module.css.
  */
 function WordPanel({word, onClick}: {word: Word; onClick: () => void}) {
+  const original = toStorageUrl(word.imagePath)
+  const trimmed = useTrimmedImage(original)
   return (
-    <Box
-      component="img"
-      src={toStorageUrl(word.imagePath)}
+    <img
+      src={trimmed ?? original}
+      data-image-path={word.imagePath}
       alt={word.mikmaq}
       onClick={onClick}
-      style={panelStyle}
-      onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.5)')}
-      onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1.2)')}
+      className={classes.panel}
+      // Hidden until trimmed so the small untrimmed version doesn't flash
+      style={{visibility: trimmed ? 'visible' : 'hidden'}}
     />
   )
 }
@@ -91,12 +111,5 @@ function WordPanel({word, onClick}: {word: Word; onClick: () => void}) {
  * Non-interactive.
  */
 function WordPanelPlaceholder() {
-  return (
-    <Box
-      component="img"
-      src={placeholderImage}
-      alt="Placeholder"
-      style={{...panelStyle, cursor: 'not-allowed', opacity: 0.6}}
-    />
-  )
+  return <img src={placeholderImage} alt="Placeholder" className={classes.placeholder} />
 }

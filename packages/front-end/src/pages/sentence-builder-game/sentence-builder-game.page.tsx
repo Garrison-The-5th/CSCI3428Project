@@ -111,7 +111,7 @@ export function SentenceBuilderGame() {
       }}
     >
       <Paper
-        bg="rgba(255, 255, 255, 0.9)"
+        bg="color-mix(in srgb, var(--mantine-color-body) 90%, transparent)"
         w={{ base: "100%", md: 1000 }}
         maw="100%"
         mah="100%"
@@ -160,7 +160,7 @@ export function SentenceBuilderGame() {
               </Text>
 
               {/* Sentence with one word missing */}
-              <Paper withBorder w="100%" mih={80} p="sm" radius="lg" bg="white">
+              <Paper withBorder w="100%" mih={80} p="sm" radius="lg" bg="var(--mantine-color-body)">
                 <Group
                   mih={56}
                   gap="xs"
