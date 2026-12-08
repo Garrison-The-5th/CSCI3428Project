@@ -56,6 +56,8 @@ export function GameSelectionModal({opened, onClose}: GameSelectionModalProps) {
           title="Klusuwaqnminal"
           description="Words"
           color="blue"
+          playLabel="Mila'si Pictionary"
+          playEnglish="Play Pictionary Game"
           icon={<img src={wordmatchimg} alt="Word Match Game" style={{width: '70%', height: '70%'}} />}
         />
 
@@ -65,14 +67,16 @@ export function GameSelectionModal({opened, onClose}: GameSelectionModalProps) {
           title="Te'puljwe'kati Waisisk"
           description="Goat Island Animals"
           color="green"
+          playLabel="Mila'si Te'puljue'katikewey"
+          playEnglish="Play Goat Island Game"
           icon={<img src={islandimg} alt="Island Game" style={{width: '70%', height: '70%'}} />}
         />
 
         {/* Sentence Builder Game */}
         <GameOptionCard
           to="/sentence-builder-game"
-          title="Sentence Builder"
-          description="Build Sentences"
+          title="Klusuaqn Nasmisko'tasikl"
+          description="Sentence Builder"
           color="orange"
           icon={<Text fw={700}>A B</Text>}
         />
@@ -91,6 +95,8 @@ interface GameOptionCardProps {
   description: string
   color: string
   icon: React.ReactNode
+  playLabel?: string
+  playEnglish?: string
 }
 
 /**
@@ -99,7 +105,15 @@ interface GameOptionCardProps {
  * * Animation Note: (Made with Google Gemini)
  * Uses inline styles and JS event listeners to create a "lift" effect on hover.
  */
-function GameOptionCard({to, title, description, color, icon}: GameOptionCardProps) {
+function GameOptionCard({
+  to,
+  title,
+  description,
+  color,
+  icon,
+  playLabel = "Mila'si",
+  playEnglish = 'Play'
+}: GameOptionCardProps) {
   return (
     <Paper
       component={Link}
@@ -147,10 +161,10 @@ function GameOptionCard({to, title, description, color, icon}: GameOptionCardPro
         >
           <Stack gap={0} align="center">
             <Text span fw={700} lh={1.2}>
-              Almila'si
+              {playLabel}
             </Text>
             <Text span size="10px" fw={400} lh={1} style={{opacity: 0.8}}>
-              Play
+              {playEnglish}
             </Text>
           </Stack>
         </Button>

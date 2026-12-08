@@ -46,13 +46,13 @@ export function WrongAnswerModal({
         {firstAttempt ? (
           <>
             <Text size="lg" fw={500} color="yellow">
-              Kjinu'kwalsi ap
+              Me' mna'q
             </Text>
             <Text size="10px" c="dimmed">
-              Try Again
+              Not quite
             </Text>
             <Button color="yellow" onClick={onTryAgain}>
-              Si'owa'si
+              Si'awi Mila'si
             </Button>
           </>
         ) : (
@@ -84,7 +84,7 @@ export function WrongAnswerModal({
             </Text>
 
             <Button color="yellow" fullWidth onClick={onRestart}>
-              Si'owa'si
+              Mila'si Ap
             </Button>
           </>
         )}

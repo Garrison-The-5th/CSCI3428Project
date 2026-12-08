@@ -39,11 +39,10 @@ const games: Game[] = [
     icon: PawPrintIcon,
     cy: 'play-button-goat-island-animals'
   },
-  // No Mi'kmaq title yet for this game, so only the English name is shown
   {
     link: '/sentence-builder-game',
-    mikmaq: 'Sentence Builder',
-    english: 'Build Sentences',
+    mikmaq: "Klusuaqn Nasmisko'tasikl",
+    english: 'Sentence Builder',
     icon: TextAaIcon,
     cy: 'play-button-build-sentences'
   }
@@ -64,7 +63,7 @@ export function HomePage() {
     <div className={classes.page}>
       <section className={classes.games} aria-labelledby="play-heading">
         <h1 id="play-heading" className={classes.heading}>
-          <span className={classes.headingMikmaq}>Almila'si</span>
+          <span className={classes.headingMikmaq}>Mila'si</span>
           <span className={classes.headingEnglish}>Play</span>
         </h1>
 

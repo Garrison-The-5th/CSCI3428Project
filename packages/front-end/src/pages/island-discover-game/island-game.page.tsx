@@ -11,6 +11,7 @@
 import {Box, Button, Container, Group, Image, Modal, SimpleGrid, Stack, Text, Title} from '@mantine/core'
 import {useEffect, useRef, useState} from 'react'
 
+import {Bilingual} from '@/components/Bilingual'
 import {ExitButton} from '@/components/ExitButton'
 import boyImg from '@/assets/images/island_game/boy.png'
 import girlImg from '@/assets/images/island_game/girl.png'
@@ -155,7 +156,7 @@ export function IslandGamePage() {
             >
               <Image src={boyImg} w={{base: 120, md: 180}} />
               <Button size="lg" fullWidth>
-                Almila'si
+                Mila'si
               </Button>
             </Stack>
             <Stack
@@ -165,7 +166,7 @@ export function IslandGamePage() {
             >
               <Image src={girlImg} w={{base: 120, md: 180}} />
               <Button size="lg" fullWidth>
-                Almila'si
+                Mila'si
               </Button>
             </Stack>
           </Group>
@@ -189,7 +190,7 @@ export function IslandGamePage() {
         </Stack>
 
         <Button variant="subtle" size="xs" color="gray" onClick={handleChangeCharacter}>
-          Change Character
+          <Bilingual mikmaq="Sa'se'wa'lsi" english="Change Character" />
         </Button>
       </Group>
 
@@ -199,7 +200,7 @@ export function IslandGamePage() {
       <Modal opened={showGameOver} onClose={() => {}} withCloseButton={false} centered title="">
         <Stack align="center">
           <Text c="green" fw={700} size="xl">
-            Ktnu'kwalsi ap.
+            Me' mna'q
           </Text>
           <Text ta="center">Tetpaqa'q:</Text>
           <Image src={targetAnimal?.image} w={120} fit="contain" />
@@ -207,7 +208,7 @@ export function IslandGamePage() {
             {targetAnimal?.mikmaq}
           </Text>
           <Button fullWidth onClick={restartGame} color="green">
-            Almila'si
+            Mila'si Ap
           </Button>
         </Stack>
       </Modal>
@@ -233,7 +234,7 @@ export function IslandGamePage() {
           )}
           {wrongAttempts === 1 && (
             <Text c="purple" ta="center" fw={700}>
-              Ktnu'kwalsi ap.
+              Me' mna'q
             </Text>
           )}
           <SimpleGrid cols={{base: 1, sm: 3}}>
@@ -293,10 +294,10 @@ export function IslandGamePage() {
               </Title>
               <Group mt="md">
                 <Button size="xl" onClick={restartGame}>
-                  Almila'si
+                  Mila'si Ap
                 </Button>
                 <Button size="xl" variant="outline" onClick={handleChangeCharacter}>
-                  Pick Character
+                  <Bilingual mikmaq="Sa'se'wa'lsi" english="Pick Character" />
                 </Button>
               </Group>
             </Stack>

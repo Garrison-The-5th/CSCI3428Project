@@ -39,9 +39,9 @@ describe('Word Match Game E2E', () => {
       if ($body.text().includes("Tetpaqa'q")) {
         // Correct answer modal
         cy.contains("Tetpaqa'q").should('be.visible')
-      } else if ($body.text().includes("Kjinu'kwalsi Ap")) {
+      } else if ($body.text().includes("Me' mna'q")) {
         // Try again modal
-        cy.contains("Kjinu'kwalsi Ap").should('be.visible')
+        cy.contains("Me' mna'q").should('be.visible')
       }
     })
   })

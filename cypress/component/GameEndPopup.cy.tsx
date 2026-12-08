@@ -27,7 +27,7 @@ describe('GameEndPopup Component Tests', () => {
     mountWithMantine(<GameEndPopup opened={false} onNewGame={cy.stub()} />)
 
     // modal is closed, nothing should appear on screen
-    cy.contains('Kelulktelatekn').should('not.exist')
+    cy.contains("Kelu'lk tela'teken").should('not.exist')
     cy.contains('You got 3 out of 3 correct.').should('not.exist')
   })
 
@@ -39,7 +39,7 @@ describe('GameEndPopup Component Tests', () => {
     cy.get('.mantine-Modal-root').should('be.visible')
 
     // 2. Header text should display
-    cy.contains('Kelulktelatekn').should('be.visible')
+    cy.contains("Kelu'lk tela'teken").should('be.visible')
 
     // 3. Score summary should display
     cy.contains('You got 3 out of 3 correct.').should('be.visible')

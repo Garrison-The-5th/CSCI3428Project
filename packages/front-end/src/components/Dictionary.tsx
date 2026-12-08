@@ -94,9 +94,8 @@ export function DictionaryBrowser() {
           p="4px 16px"
         >
           <Stack gap={0} align="center" p="2px">
-            {/* TODO: placeholder until an official Mi'kmaq translation is provided by a translator */}
             <Text size="sm" fw={500}>
-              [Mi'kmaq translation needed]
+              Eknua'tmkewe'l
             </Text>
             <Text size="12px" style={{opacity: 0.8}}>
               Flashcards

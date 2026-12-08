@@ -6,6 +6,7 @@
  *
  * Author: Liam Jay
  */
+import {Bilingual} from '@/components/Bilingual'
 import type {Word} from '@/types'
 
 import {
@@ -151,7 +152,7 @@ function Browse({words, tags, onTag}: {words: Word[]; tags: Tags; onTag: (id: st
           <ShuffleIcon size={18} />
         </ActionIcon>
         <Button variant="default" rightSection={<ArrowRightIcon size={16} />} onClick={() => goTo(index + 1)}>
-          Next
+          <Bilingual mikmaq="Piluey" english="Next" />
         </Button>
       </Group>
     </Stack>
@@ -258,7 +259,9 @@ export function Flashcards({words, onExit}: {words: Word[]; onExit: () => void})
       <Stack align="center" gap="xs" style={{flex: 1, minHeight: 0}}>
         <Group w="100%" justify="space-between" align="flex-start" wrap="nowrap">
           <Box w={60} />
-          <Title order={3}>Flashcards</Title>
+          <Title order={3}>
+            <Bilingual mikmaq="Eknua'tmkewe'l" english="Flashcards" />
+          </Title>
           <ExitButton onClick={onExit} />
         </Group>
         <SegmentedControl
