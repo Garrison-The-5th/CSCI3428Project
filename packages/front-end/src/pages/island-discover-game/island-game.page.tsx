@@ -19,6 +19,9 @@ import {type Animal, ANIMALS, FINISH_MAP, GAME_LEVELS} from './island-data'
 import {IslandSuccessModal} from './IslandSuccessModal'
 import {generateAnimalGame} from './island-randomizer'
 
+/** Width / height of the map images (all 1920x1080) */
+const MAP_ASPECT = 16 / 9
+
 // --- Types ---
 type CharacterType = 'boy' | 'girl' | null
 type GameState = 'select-char' | 'playing' | 'victory'
@@ -143,7 +146,7 @@ export function IslandGamePage() {
   // --- RENDER 1: SELECTION SCREEN ---
   if (gameState === 'select-char') {
     return (
-      <Container py="sm" size="sm" mih="70dvh" style={{display: 'flex', alignItems: 'center'}}>
+      <Container py="sm" size="sm" h="var(--app-height)" style={{display: 'flex', alignItems: 'center', overflow: 'hidden'}}>
         <Stack align="center" gap="xl" w="100%">
           <Title order={1} ta="center">
             Choose Your Character
@@ -177,9 +180,16 @@ export function IslandGamePage() {
 
   // --- RENDER 2: MAIN GAME ---
   return (
-    <Container fluid p={{base: 'xs', md: 'lg'}} mih="100dvh">
+    // Fixed to the space between the header and footer, with page scrolling off;
+    // the map shrinks to fit whatever height the top bar leaves
+    <Container
+      fluid
+      p={{base: 'xs', md: 'lg'}}
+      h="var(--app-height)"
+      style={{display: 'flex', flexDirection: 'column', overflow: 'hidden'}}
+    >
       {/* Top Bar */}
-      <Group justify="space-between" mb="sm" align="flex-end">
+      <Group justify="space-between" mb="sm" align="flex-end" style={{flex: 'none'}}>
         <Stack gap={0}>
           <Title order={2} fw={800}>
             Te'puljwe'kati Waisisk
@@ -259,22 +269,38 @@ export function IslandGamePage() {
       </Modal>
 
       {/* --- MAP AREA --- */}
-      <Box maw={1300} mx="auto">
+      {/* Fills the remaining height; acts as a size container so the map can scale to it */}
+      <Box
+        p={4}
+        style={{
+          flex: 1,
+          minHeight: 0,
+          containerType: 'size',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center'
+        }}
+      >
         <Box
           ref={mapRef}
           onClick={handleMapClick}
           pos="relative"
           style={{
+            // Largest 16:9 box that fits both the width and height available (all maps are 1920x1080).
+            // Keeping the exact ratio matters: character positions are percentages of the map.
+            width: `min(100cqw, 1300px, calc(100cqh * ${MAP_ASPECT}))`,
+            aspectRatio: MAP_ASPECT,
             borderRadius: 16,
             overflow: 'hidden',
-            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-            border: '4px solid white',
+            // White frame drawn as a ring so it doesn't eat into the map's 16:9 area
+            boxShadow: '0 0 0 4px white, 0 4px 12px rgba(0,0,0,0.15)',
             cursor: 'crosshair'
           }}
         >
           <Image
             src={gameState === 'victory' ? FINISH_MAP : currentLevel.mapImage}
             w="100%"
+            h="100%"
             style={{display: 'block'}}
           />
 
