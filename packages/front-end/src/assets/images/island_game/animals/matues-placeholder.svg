@@ -1,7 +1,0 @@
-<!-- Placeholder until a porcupine drawing is available. Author: Liam Jay -->
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-  <rect x="4" y="4" width="232" height="232" rx="16" fill="#f1f3f5" stroke="#adb5bd" stroke-width="4" stroke-dasharray="12 8"/>
-  <g font-family="sans-serif" text-anchor="middle" fill="#495057">
-    <text x="120" y="130" font-size="34" font-weight="bold">Matues</text>
-  </g>
-</svg>

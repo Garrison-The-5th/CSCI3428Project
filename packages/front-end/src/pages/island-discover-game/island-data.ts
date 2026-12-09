@@ -16,8 +16,9 @@
 import amaljikwej from '@/assets/images/island_game/animals/amaljikwej.png'
 import aplikmuj from '@/assets/images/island_game/animals/aplikmuj.png'
 import kopit from '@/assets/images/island_game/animals/kopit.png'
+import kitpu from '@/assets/images/island_game/animals/kitpu.png'
 import lentuk from '@/assets/images/island_game/animals/lentuk.png'
-import matues from '@/assets/images/island_game/animals/matues-placeholder.svg'
+import matues from '@/assets/images/island_game/animals/matues.png'
 import muin from '@/assets/images/island_game/animals/muin.png'
 import tiam from '@/assets/images/island_game/animals/tiam.png'
 import wowkwis from '@/assets/images/island_game/animals/wowkwis.png'
@@ -26,6 +27,7 @@ import wowkwis from '@/assets/images/island_game/animals/wowkwis.png'
 import amaljikwejAudio from '@/assets/audio/matching-game-audio/goatisland/raccoonmikmaw.mp3'
 import aplikmujAudio from '@/assets/audio/matching-game-audio/goatisland/rabbitmikmaq.mp3'
 import kopitAudio from '@/assets/audio/matching-game-audio/goatisland/beavermikmaw.mp3'
+import kitpuAudio from '@/assets/audio/matching-game-audio/goatisland/eaglemikmaq.mp3'
 import lentukAudio from '@/assets/audio/matching-game-audio/goatisland/deerorfawnmikmaq.mp3'
 import matuesAudio from '@/assets/audio/matching-game-audio/goatisland/porcupinemikmaq.mp3'
 import muinAudio from '@/assets/audio/matching-game-audio/goatisland/bearmikmaq.mp3'
@@ -66,6 +68,7 @@ export const ANIMALS: Animal[] = [
   { id: 'deer', mikmaq: 'Lentuk', english: 'Deer', image: lentuk, audio: lentukAudio },
   { id: 'bear', mikmaq: 'Muin', english: 'Bear', image: muin, audio: muinAudio },
   { id: 'porcupine', mikmaq: 'Matues', english: 'Porcupine', image: matues, audio: matuesAudio },
+  { id: 'eagle', mikmaq: 'Kitpu', english: 'Eagle', image: kitpu, audio: kitpuAudio },
   { id: 'moose', mikmaq: 'Tia\'m', english: 'Moose', image: tiam, audio: tiamAudio },
   { id: 'fox', mikmaq: 'Wowkwis', english: 'Fox', image: wowkwis, audio: wowkwisAudio },
 ]
