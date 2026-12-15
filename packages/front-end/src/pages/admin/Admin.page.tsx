@@ -21,10 +21,14 @@ import {
   Paper,
   Table,
   Text,
-  TextInput
+  TextInput,
+  UnstyledButton
 } from '@mantine/core'
 import {
   ArrowLeftIcon,
+  CaretDownIcon,
+  CaretUpDownIcon,
+  CaretUpIcon,
   DotsThreeCircleIcon,
   MagnifyingGlassIcon,
   PencilIcon,
@@ -39,10 +43,32 @@ import {Link, useLoaderData, useRevalidator} from 'react-router'
 import {api} from '@/api'
 import AudioButton from '@/components/AudioButton'
 import ImageButton from '@/components/ImageButton'
+import {months} from '@/types'
 import {toStorageUrl} from '@/utils'
 import {CreateWordModal} from './CreateWord.modal'
 import {UpdateWordModal} from './UpdateWord.modal'
 import {useModalWithTarget} from './use-modal-with-target'
+
+type SortKey = 'mikmaq' | 'english' | 'startMonth'
+type Sort = {key: SortKey; direction: 'asc' | 'desc'}
+
+// months in school-year order (the game starts in September)
+const schoolYearMonths = [...months.slice(8), ...months.slice(0, 8)]
+
+const compareText = (a: string, b: string) => a.localeCompare(b, undefined, {sensitivity: 'base'})
+
+// sorts a copy of the words; ties are always broken by the Mi'kmaq word, A to Z
+const sortWords = (words: Word[], sort: Sort | null) => {
+  if (!sort) return words
+  const direction = sort.direction === 'asc' ? 1 : -1
+  return [...words].sort((a, b) => {
+    const result =
+      sort.key === 'startMonth'
+        ? schoolYearMonths.indexOf(a.startMonth) - schoolYearMonths.indexOf(b.startMonth)
+        : compareText(a[sort.key], b[sort.key])
+    return result * direction || compareText(a.mikmaq, b.mikmaq)
+  })
+}
 
 export function AdminPage() {
   const {user, words} = useLoaderData<typeof adminLoader>()
@@ -67,14 +93,47 @@ export function AdminPage() {
   })
 
   const [query, setQuery] = useState('')
-  const _words = query.length ? fuse.search(query).map(result => result.item) : words
+  const searchResults = query.length ? fuse.search(query).map(result => result.item) : words
+
+  // clicking a column header cycles: ascending -> descending -> unsorted
+  const [sort, setSort] = useState<Sort | null>(null)
+  const toggleSort = (key: SortKey) => {
+    setSort(current => {
+      if (current?.key !== key) return {key, direction: 'asc'}
+      return current.direction === 'asc' ? {key, direction: 'desc'} : null
+    })
+  }
+  const _words = sortWords(searchResults, sort)
+
+  const sortHeader = (label: string, key: SortKey) => {
+    const direction = sort?.key === key ? sort.direction : null
+    const Icon = direction === 'asc' ? CaretUpIcon : direction === 'desc' ? CaretDownIcon : CaretUpDownIcon
+    return (
+      <UnstyledButton
+        onClick={() => toggleSort(key)}
+        aria-label={`Sort by ${label}`}
+        style={{font: 'inherit', color: 'inherit', display: 'inline-flex', alignItems: 'center', gap: 4}}
+      >
+        {label}
+        <Icon size={14} />
+      </UnstyledButton>
+    )
+  }
 
   const createModal = useModalWithTarget<null>()
   const editModal = useModalWithTarget<Word>()
   const deleteModal = useModalWithTarget<Word>()
 
   const table: TableData = {
-    head: ["Mi'kmaq", 'English', 'Starts in', 'Image', 'Audio', 'Created', ''],
+    head: [
+      sortHeader("Mi'kmaq", 'mikmaq'),
+      sortHeader('English', 'english'),
+      sortHeader('Month', 'startMonth'),
+      'Image',
+      'Audio',
+      'Created',
+      ''
+    ],
     body: _words.map(word => [
       word.mikmaq,
       word.english,
