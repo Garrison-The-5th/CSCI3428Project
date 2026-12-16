@@ -54,6 +54,7 @@ const getFiles = (req: Express.Request) => {
   return {imagePath, audioPath}
 }
 
+// any signed-in user (admin or trusted) can add, edit and delete any word
 // this route requires an auth token to be present in the Authorization header
 words.post('/', requireAuth, upload, async (req, res) => {
   const {data, error} = createWordSchema.safeParse(req.body)
@@ -69,13 +70,13 @@ words.post('/', requireAuth, upload, async (req, res) => {
   }
 
   const newWord = await prisma.word.create({
-    data: {mikmaq, english, startMonth, imagePath, audioPath, userId: req.user!}
+    data: {mikmaq, english, startMonth, imagePath, audioPath}
   })
   return res.status(201).json(newWord)
 })
 
 words.patch('/:wordId', requireAuth, upload, async (req, res) => {
-  const {wordId} = req.params
+  const {wordId} = req.params as {wordId: string}
   const {data, error} = createWordSchema.partial().safeParse(req.body)
   if (!data) {
     return res.status(400).json({error})
@@ -104,7 +105,7 @@ words.patch('/:wordId', requireAuth, upload, async (req, res) => {
 })
 
 words.delete('/:wordId', requireAuth, async (req, res) => {
-  const {wordId} = req.params
+  const {wordId} = req.params as {wordId: string}
   const word = await prisma.word.delete({where: {id: wordId}})
   console.log(word)
   fs.rmSync(path.join('public', word.imagePath))

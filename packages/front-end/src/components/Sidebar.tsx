@@ -21,6 +21,7 @@ import {
   ShieldCheckIcon,
   SignInIcon,
   TextAaIcon,
+  UserCircleIcon,
   UsersThreeIcon
 } from '@phosphor-icons/react'
 import {Link, useLocation} from 'react-router'
@@ -57,6 +58,7 @@ const links: SidebarLink[] = [
   {label: 'Admin Game Settings', icon: GearSixIcon, link: '/admin/game-settings'},
   {label: 'Dictionary', description: 'Kllusuwaqnn Kwilmumkl', icon: BooksIcon, link: '/dictionary'},
   {label: 'Edit Dictionary', icon: PencilSimpleIcon, link: '/admin'},
+  {label: 'Account Management', icon: UserCircleIcon, link: '/admin/accounts'},
   {
     label: 'User Information',
     icon: InfoIcon,

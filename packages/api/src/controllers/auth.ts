@@ -6,9 +6,9 @@
 
 import {compare} from 'bcryptjs'
 import {Router} from 'express'
-import jwt from 'jsonwebtoken'
 
 import {prisma} from '@/prisma'
+import {signToken} from '@/token'
 
 export const auth = Router()
 
@@ -24,7 +24,7 @@ auth.post('/', async (req, res) => {
 
   const user = await prisma.user.findUnique({
     where: {username},
-    select: {id: true, password: true, loginFailCount: true, loginLastFail: true}
+    select: {id: true, password: true, loginFailCount: true, loginLastFail: true, tokenVersion: true}
   })
 
   if (!user) {
@@ -59,6 +59,6 @@ auth.post('/', async (req, res) => {
     })
   }
 
-  const token = jwt.sign({sub: user.id}, process.env.JWT_SECRET, {expiresIn: '7d'})
+  const token = signToken(user)
   return res.json({token})
 })

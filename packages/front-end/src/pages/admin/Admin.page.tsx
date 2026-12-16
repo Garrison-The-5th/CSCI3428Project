@@ -30,7 +30,8 @@ import {
   PencilIcon,
   PlusIcon,
   SignOutIcon,
-  TrashIcon
+  TrashIcon,
+  UserCircleIcon
 } from '@phosphor-icons/react'
 import Fuse from 'fuse.js'
 import {useState} from 'react'
@@ -114,9 +115,14 @@ export function AdminPage() {
               Hello, {user.name}
             </Text>
           </Group>
-          <Button leftSection={<SignOutIcon size={16} />} onClick={signOut} variant="default">
-            Sign out
-          </Button>
+          <Group>
+            <Button component={Link} to="/admin/accounts" leftSection={<UserCircleIcon size={16} />} variant="default">
+              {user.role === 'ADMIN' ? 'Accounts' : 'My account'}
+            </Button>
+            <Button leftSection={<SignOutIcon size={16} />} onClick={signOut} variant="default">
+              Sign out
+            </Button>
+          </Group>
         </Group>
       </Box>
       <Divider />

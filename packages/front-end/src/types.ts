@@ -25,5 +25,19 @@ export type Word = {
   imagePath: string
   audioPath: string
   createdAt: string
-  userId: string
+}
+
+export type Role = 'ADMIN' | 'TRUSTED'
+
+// the signed-in user
+export type User = {
+  id: string
+  username: string
+  name: string
+  role: Role
+}
+
+// a user as listed on the account management page (admin only)
+export type ManagedUser = User & {
+  createdAt: string
 }

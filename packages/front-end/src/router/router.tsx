@@ -14,6 +14,7 @@ import {createBrowserRouter, Outlet, RouterProvider} from 'react-router'
 import {ColorSchemeToggle} from '@/components/ColorSchemeToggle'
 import {Sidebar} from '@/components/Sidebar'
 import {
+  AccountsPage,
   AdminGameSettingsPage,
   AdminPage,
   DictionaryPage,
@@ -27,6 +28,7 @@ import {
   SigninPage,
   WordMatchGame
 } from '@/pages'
+import {accountsLoader} from './accounts.loader'
 import {adminLoader} from './admin.loader'
 import {authLoader} from './auth.loader'
 import {signinLoader} from './signin.loader'
@@ -80,6 +82,11 @@ const router = createBrowserRouter([
         path: '/admin/signin',
         loader: signinLoader,
         element: <SigninPage />
+      },
+      {
+        path: '/admin/accounts',
+        loader: accountsLoader,
+        element: <AccountsPage />
       },
       {
         path: '/admin/game-settings',
