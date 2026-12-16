@@ -4,15 +4,11 @@
  * @author Sean MacDougall
  */
 
+import type {User} from '@/types'
+
 import {redirect} from 'react-router'
 
 import {api} from '@/api'
-
-type User = {
-  id: string
-  username: string
-  name: string
-}
 
 // check the status of the user's authentication by calling the /users/me endpoint
 // if successful, return the user data, otherwise redirect to the signin page

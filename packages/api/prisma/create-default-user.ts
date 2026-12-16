@@ -6,12 +6,13 @@
 
 import {hash} from 'bcryptjs'
 
-import {PrismaClient} from '@/prisma/client'
+import {PrismaClient, Role} from '@/prisma/client'
 
 const defaultUser = {
   username: 'admin',
   name: 'Admin User',
-  password: await hash('admin', 10)
+  password: await hash('admin', 10),
+  role: Role.ADMIN
 }
 
 export async function createDefaultUser() {

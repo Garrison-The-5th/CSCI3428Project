@@ -65,10 +65,8 @@ export async function importWords() {
     fs.copyFileSync(image, `${publicDir}/${imagePath}`)
     fs.copyFileSync(audio, `${publicDir}/${audioPath}`)
 
-    const {id: userId} = await prisma.user.findUniqueOrThrow({where: {username: 'admin'}})
-
     await prisma.word.create({
-      data: {mikmaq, english, startMonth, imagePath, audioPath, userId}
+      data: {mikmaq, english, startMonth, imagePath, audioPath}
     })
   }
 

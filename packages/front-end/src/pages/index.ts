@@ -1,4 +1,5 @@
 export * from './404error'
+export * from './accounts/Accounts.page'
 export * from './admin/Admin.page'
 export * from './FAQ'
 export * from './home/home.page'

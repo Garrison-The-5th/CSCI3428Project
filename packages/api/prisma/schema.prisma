@@ -28,6 +28,11 @@ enum Month {
   December
 }
 
+enum Role {
+  ADMIN
+  TRUSTED
+}
+
 model Word {
   id         String   @id @default(nanoid())
   mikmaq     String   @unique
@@ -35,8 +40,6 @@ model Word {
   startMonth Month
   imagePath  String
   audioPath  String
-  user       User     @relation(fields: [userId], references: [id])
-  userId     String
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 }
@@ -48,7 +51,8 @@ model User {
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  words     Word[]
   loginFailCount Int @default(0)
   loginLastFail DateTime?
+  role      Role     @default(TRUSTED)
+  tokenVersion Int @default(0)
 }

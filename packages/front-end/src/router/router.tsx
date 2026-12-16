@@ -12,6 +12,7 @@ import {createBrowserRouter, Outlet, RouterProvider, useLocation} from 'react-ro
 import {Footer} from '@/components/Footer'
 import {Header} from '@/components/Header'
 import {
+  AccountsPage,
   AdminGameSettingsPage,
   AdminPage,
   DictionaryPage,
@@ -25,6 +26,7 @@ import {
   SigninPage,
   WordMatchGame
 } from '@/pages'
+import {accountsLoader} from './accounts.loader'
 import {adminLoader} from './admin.loader'
 import {authLoader} from './auth.loader'
 import {signinLoader} from './signin.loader'
@@ -78,6 +80,11 @@ const router = createBrowserRouter([
         path: '/admin/signin',
         loader: signinLoader,
         element: <SigninPage />
+      },
+      {
+        path: '/admin/accounts',
+        loader: accountsLoader,
+        element: <AccountsPage />
       },
       {
         path: '/admin/game-settings',
