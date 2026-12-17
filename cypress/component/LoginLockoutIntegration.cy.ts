@@ -2,15 +2,17 @@
 
 /**
  * [MT-A] Component test: login lockout (api/controllers/auth.ts)
+ * [IT-1] Integration test: login route + User table in the database (second describe block below)
  *
- * Requirements covered: REQ-LL-001 to REQ-LL-004
- * (REQ-LL-005, the 10 minute expiry, is not covered: it would need a 10 minute wait or a fake clock.)
+ * Requirements covered: REQ-LL-001 to REQ-LL-005
  *
  * Driver: sends login requests straight to the running API. Every one of the 8 ways to make 3 login
  * attempts (each valid or invalid, written V or I below) is run on its own freshly created account,
  * followed by a 4th valid login. The 4th login must succeed every time except after III (3 invalid attempts).
  *
  * Needs: the API running (npm run dev) on a database seeded with the default admin account.
+ * IT-1 also reads the database directly through cy.task (see cypress/support/db-tasks.ts), so the API and Cypress
+ * must use the same database file (the DATABASE_URL in packages/api/.env).
  * Every test creates its own throwaway account, so failed logins never touch the admin account.
  * The throwaway accounts are deleted afterwards.
  *
@@ -166,6 +168,107 @@ describe('[MT-A] Login lockout', () => {
           login(username, guess).then(res => expectLoginRejected(res, 429))
         }
       })
+    })
+  })
+})
+
+// ---------------------------------------------------------------------------------------------
+// [IT-1] Integration test: login route (controllers/auth.ts) + User table (prisma)
+//
+// Same requests as above, but this time the User row is read straight from the database after each step,
+// so it checks that the lockout state is really stored, not just that the responses look right.
+// ---------------------------------------------------------------------------------------------
+
+type DbUser = {
+  id: string
+  username: string
+  password: string
+  loginFailCount: number
+  loginLastFail: string | null
+  updatedAt: string
+}
+
+const dbUser = (username: string) => cy.task<DbUser | null>('db:findUser', username)
+const setLastFail = (username: string, minutesAgo: number) => cy.task('db:setLastFail', {username, minutesAgo})
+
+const expectFailCountInDatabase = (username: string, count: number) =>
+  dbUser(username).then(row => {
+    expect(row, 'User row').not.to.equal(null)
+    expect(row!.loginFailCount, 'failed login count in the database').to.equal(count)
+  })
+
+describe('[IT-1] Login route + User table', () => {
+  before(() => {
+    login(ADMIN_USERNAME, ADMIN_PASSWORD).then(res => {
+      expect(res.status, 'admin login (is the API running and seeded?)').to.equal(200)
+      adminToken = res.body.token
+    })
+  })
+
+  afterEach(() => {
+    createdIds.splice(0).forEach(id =>
+      cy.request({method: 'DELETE', url: `${API}/api/users/${id}`, headers: adminHeaders(), failOnStatusCode: false})
+    )
+  })
+
+  it('[Count] each invalid login adds 1 to the failed login count in the database', () => {
+    createTestUser().then(username => {
+      expectFailCountInDatabase(username, 0)
+
+      for (let attempt = 1; attempt <= ATTEMPTS_BEFORE_LOCK; attempt++) {
+        login(username, WRONG_PASSWORD).its('status').should('equal', 401)
+        expectFailCountInDatabase(username, attempt)
+      }
+    })
+  })
+
+  it('[Lock] a valid 4th login after 3 invalid logins is rejected and the database is unchanged', () => {
+    createTestUser().then(username => {
+      for (let i = 0; i < ATTEMPTS_BEFORE_LOCK; i++) {
+        login(username, WRONG_PASSWORD).its('status').should('equal', 401)
+      }
+
+      dbUser(username).then(lockedRow => {
+        expect(lockedRow!.loginFailCount).to.equal(ATTEMPTS_BEFORE_LOCK)
+
+        login(username, PASSWORD).its('status').should('equal', 429)
+
+        // the whole row is identical: nothing was reset, extended or rewritten by the rejected login
+        dbUser(username).then(rowAfter => {
+          expect(rowAfter).to.deep.equal(lockedRow)
+        })
+      })
+    })
+  })
+
+  it('[Reset] a valid login before 3 invalid logins succeeds and sets the failed login count back to 0', () => {
+    createTestUser().then(username => {
+      login(username, WRONG_PASSWORD).its('status').should('equal', 401)
+      login(username, WRONG_PASSWORD).its('status').should('equal', 401)
+      expectFailCountInDatabase(username, 2)
+
+      login(username, PASSWORD).its('status').should('equal', 200)
+
+      expectFailCountInDatabase(username, 0)
+      dbUser(username).then(row => expect(row!.loginLastFail).to.equal(null))
+    })
+  })
+
+  it('[Expiry] after the 10 minute lock time passes, a valid login succeeds', () => {
+    createTestUser().then(username => {
+      for (let i = 0; i < ATTEMPTS_BEFORE_LOCK; i++) {
+        login(username, WRONG_PASSWORD).its('status').should('equal', 401)
+      }
+      login(username, PASSWORD).its('status').should('equal', 429)
+
+      // 9 minutes after the last failure the account is still locked
+      setLastFail(username, 9)
+      login(username, PASSWORD).its('status').should('equal', 429)
+
+      // 11 minutes after the last failure the lock has expired
+      setLastFail(username, 11)
+      login(username, PASSWORD).then(res => expectLoginSucceeded(res))
+      expectFailCountInDatabase(username, 0)
     })
   })
 })

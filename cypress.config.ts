@@ -1,15 +1,20 @@
 import path from 'path'
 import react from '@vitejs/plugin-react'
 import {defineConfig} from 'cypress'
+import {registerDbTasks} from './cypress/support/db-tasks'
 
 export default defineConfig({
   e2e: {
     setupNodeEvents(on, config) {
-      // implement node event listeners here
+      // database tasks for the integration tests (cy.task)
+      registerDbTasks(on)
     }
   },
 
   component: {
+    setupNodeEvents(on) {
+      registerDbTasks(on)
+    },
     devServer: {
       framework: 'react',
       bundler: 'vite',
