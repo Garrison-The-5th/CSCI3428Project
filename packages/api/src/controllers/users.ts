@@ -123,7 +123,7 @@ users.post('/', requireAuth, requireAdmin, async (req, res) => {
     return res.status(201).json({user})
   } catch (err) {
     if (isPrismaError(err, 'P2002')) {
-      return res.status(409).json({error: 'That username is already taken'})
+      return res.status(409).json({error: `The username "${username}" already exists`})
     }
     throw err
   }
@@ -169,7 +169,7 @@ users.patch('/:userId', requireAuth, requireAdmin, async (req, res) => {
     return res.json({user, token})
   } catch (err) {
     if (isPrismaError(err, 'P2002')) {
-      return res.status(409).json({error: 'That username is already taken'})
+      return res.status(409).json({error: `The username "${username}" already exists`})
     }
     if (isPrismaError(err, 'P2025')) {
       return res.status(404).json({error: 'User not found'})
