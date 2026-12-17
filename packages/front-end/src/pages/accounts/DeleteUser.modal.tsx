@@ -1,7 +1,7 @@
 /**
  * Modal for an admin to delete an account. Words the account added are kept.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import type {ManagedUser} from '@/types'

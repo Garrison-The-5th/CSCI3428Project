@@ -1,7 +1,7 @@
 /**
  * Helpers for pulling a readable message out of a failed API request.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import axios from 'axios'

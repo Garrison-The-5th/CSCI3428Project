@@ -3,7 +3,7 @@
  * Admins can create, edit and delete accounts, and edit any account's username, name, password and role.
  * Trusted users can only change their own password.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import type {accountsLoader} from '@/router/accounts.loader'

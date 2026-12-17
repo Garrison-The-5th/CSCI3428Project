@@ -4,7 +4,7 @@
  * The token carries the account's tokenVersion. Changing an account's password bumps that version,
  * which makes every token issued before the change stop working.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import jwt from 'jsonwebtoken'

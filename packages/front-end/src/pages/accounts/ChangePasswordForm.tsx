@@ -1,7 +1,7 @@
 /**
  * Form for changing your own password. Requires the current password.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import {Button, PasswordInput, Text} from '@mantine/core'

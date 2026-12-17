@@ -18,7 +18,7 @@
  *
  * Optional settings: CYPRESS_API_URL, CYPRESS_ADMIN_USERNAME, CYPRESS_ADMIN_PASSWORD
  *
- * Author: (generated with AI)
+ * Author: Hunter Turner
  */
 
 // makes this file a module so its constants don't clash with other spec files

@@ -1,7 +1,7 @@
 /**
  * Modal for an admin to create a new trusted user account.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import type {Role} from '@/types'

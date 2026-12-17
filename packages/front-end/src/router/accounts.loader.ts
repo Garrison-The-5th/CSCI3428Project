@@ -2,7 +2,7 @@
  * Loader for the account management page.
  * Admins also get the list of every account, trusted users only need their own info.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import type {ManagedUser} from '@/types'

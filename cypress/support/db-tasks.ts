@@ -10,7 +10,7 @@
  * Prisma is loaded the first time a task is used, so Cypress still starts for the other tests
  * even if the Prisma client has not been generated.
  *
- * Author: (generated with AI)
+ * Author: Hunter Turner
  */
 
 import path from 'path'

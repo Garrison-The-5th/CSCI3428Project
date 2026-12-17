@@ -1,7 +1,7 @@
 /**
  * Modal for an admin to edit any account's username, name and password.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import type {ManagedUser} from '@/types'

@@ -2,6 +2,7 @@
  * Controller for authentication routes.
  *
  * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 import {compare} from 'bcryptjs'

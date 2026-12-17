@@ -1,7 +1,7 @@
 /**
  * Form validators for account fields. These mirror the rules enforced by the API.
  *
- * @author Sean MacDougall
+ * @author Hunter Turner
  */
 
 export const MIN_PASSWORD_LENGTH = 8
